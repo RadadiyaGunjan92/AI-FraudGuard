@@ -1,0 +1,344 @@
+{% extends "base.html" %}
+
+{% block title %}
+Clear History
+{% endblock %}
+
+{% block content %}
+
+<div class="container-narrow">
+
+    <div class="mb-3">
+    <button
+        type="button"
+        class="back-dashboard" data-back-url="{% url 'analysis_history' %}?type={{ record_type }}"
+        {% comment %} onclick="goBackOneStep(event);" {% endcomment %}
+    >
+        <i class="bi bi-arrow-left"></i>
+        Back
+    </button>
+</div>
+
+
+    <!-- CLEAR ALL -->
+
+    <div class="page-head">
+
+    <div>
+
+        <span class="eyebrow">
+            HISTORY MANAGEMENT
+        </span>
+
+        <h1>
+            Manage {{ record_type|upper }} History
+        </h1>
+
+        <p>
+            Delete individual records or clear all records.
+        </p>
+
+    </div>
+
+
+    {% if record_type %}
+
+    
+<form
+    method="POST"
+    class="clear-history-top-form"
+    onsubmit="
+        if (!confirm(
+            'Are you sure you want to clear ALL {{ record_type|upper }} records? This action cannot be undone.'
+        )) {
+            window.location.href = '{% url "analysis_history" %}?type={{ record_type }}';
+            return false;
+        }
+
+        return true;
+    "
+>
+
+    {% csrf_token %}
+
+    <input
+        type="hidden"
+        name="action"
+        value="clear_all"
+    >
+
+    <button
+        type="submit"
+        class="clear-history-action"
+    >
+        <i class="bi bi-trash3"></i>
+        Clear All {{ record_type|upper }} Records
+    </button>
+
+</form>
+
+    {% endif %}
+
+</div>
+
+
+    <!-- INDIVIDUAL RECORDS -->
+
+    <div class="cardx mt-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-3 card-heading">
+
+            <div>
+
+                <h2>
+                    Individual History Records
+                </h2>
+
+                <p>
+                    Delete only the record you no longer need.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        {% if records %}
+
+        <div class="table-card">
+
+            <div class="table-wrap">
+
+                <table class="table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Date</th>
+
+                            {% if record_type == "job" %}
+
+                                <th>Opportunity</th>
+                                <th>Result</th>
+
+                            {% elif record_type == "ocr" %}
+
+                                <th>Document</th>
+                                <th>Result</th>
+
+                            {% elif record_type == "url" %}
+
+                                <th>URL</th>
+                                <th>Result</th>
+
+                            {% endif %}
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                    {% for record in records %}
+
+                        <tr>
+
+                            <td>
+                                {{ record.created_at|date:"d M Y, H:i" }}
+                            </td>
+
+
+                            {% if record_type == "job" %}
+
+                                <td>
+
+                                    <strong>
+                                        {{ record.job.title|truncatechars:50 }}
+                                    </strong>
+
+                                    <br>
+
+                                    <small class="text-muted">
+                                        {{ record.job.company_name|default:"Company not specified" }}
+                                    </small>
+
+                                </td>
+
+
+                                <td>
+
+                                    {% if record.prediction == "GENUINE" %}
+
+                                        <span class="badge bg-success">
+                                            Genuine
+                                        </span>
+
+                                    {% elif record.prediction == "FAKE" %}
+
+                                        <span class="badge bg-danger">
+                                            Fake
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge bg-warning text-dark">
+                                            Suspicious
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                            {% elif record_type == "ocr" %}
+
+                                <td>
+
+                                    {% if record.extracted_text %}
+
+                                        {{ record.extracted_text|truncatechars:60 }}
+
+                                    {% else %}
+
+                                        <span class="text-muted">
+                                            Document Scan
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td>
+
+                                    {% if record.prediction == "GENUINE" or record.prediction == "Legitimate Job Posting" %}
+
+                                        <span class="badge bg-success">
+                                            Genuine
+                                        </span>
+
+                                    {% elif record.prediction == "FAKE" or record.prediction == "Fraudulent Job Posting" %}
+
+                                        <span class="badge bg-danger">
+                                            Fake
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge bg-warning text-dark">
+                                            Suspicious
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                            {% elif record_type == "url" %}
+
+                                <td
+                                    class="url-cell"
+                                >
+
+                                    {{ record.url|truncatechars:60 }}
+
+                                </td>
+
+
+                                <td>
+
+                                    {% if record.result == "SAFE" or record.result == "GENUINE" %}
+
+                                        <span class="badge bg-success">
+                                            Safe
+                                        </span>
+
+                                    {% elif record.result == "DANGEROUS" or record.result == "FAKE" %}
+
+                                        <span class="badge bg-danger">
+                                            Dangerous
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="badge bg-warning text-dark">
+                                            Suspicious
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+                            {% endif %}
+
+
+                            <td>
+
+                                <form
+                                    method="POST"
+                                    action="{% url 'delete_history_record' record_type record.id %}"
+                                    onsubmit="return confirm(
+                                        'Are you sure you want to delete this record?'
+                                    );"
+                                >
+
+                                    {% csrf_token %}
+
+                                    <button
+                                        type="submit"
+                                        class="danger-action"
+                                        {% comment %} class="ghost-btn" {% endcomment %}
+                                    >
+
+                                        <i class="bi bi-trash"></i>
+
+                                        Delete
+
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+            <div class="cardx text-center">
+
+                <i
+                    class="bi bi-inbox"
+                    class="empty-history-icon"
+                ></i>
+
+                <h5 class="fw-bold mt-3">
+                    No records found
+                </h5>
+
+                <p class="text-muted small mb-0">
+                    There are no {{ record_type|upper }} history records to manage.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

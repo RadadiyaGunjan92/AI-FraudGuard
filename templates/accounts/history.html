@@ -1,0 +1,719 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Prediction History
+{% endblock %}
+
+{% block content %}
+
+<div class="container-narrow">
+
+    <div class="mb-3">
+    <button
+        type="button"
+        class="back-dashboard" data-back-url="{% url 'user_dashboard' %}"
+        {% comment %} onclick="goBackOneStep(event);" {% endcomment %}
+    >
+        <i class="bi bi-arrow-left"></i>
+        Back
+    </button>
+</div>
+
+    <div class="page-head">
+
+        <div>
+
+            <span class="eyebrow">
+                ACTIVITY HISTORY
+            </span>
+
+            <h1>
+
+                {% if record_type == "job" %}
+                    Job Analysis History
+                {% elif record_type == "ocr" %}
+                    OCR Scanner History
+                {% elif record_type == "url" %}
+                    URL Scanner History
+                {% else %}
+                    Prediction History
+                {% endif %}
+
+            </h1>
+
+            <p>
+
+                {% if record_type == "job" %}
+                    All job and internship analysis records.
+                {% elif record_type == "ocr" %}
+                    All OCR document scan records.
+                {% elif record_type == "url" %}
+                    All URL security scan records.
+                {% else %}
+                    All job, OCR and URL analyses for your account.
+                {% endif %}
+
+            </p>
+
+        </div>
+
+
+        {% if record_type %}
+
+            <a
+                href="{% url 'clear_history' %}?type={{ record_type }}"
+                class="clear-history-action"
+            >
+                <i class="bi bi-trash3"></i>
+                Clear History
+            </a>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- FILTER -->
+     <section class="cardx mt-4">
+<div class="card-heading">
+        <div>
+            <h2>
+                <i class="bi bi-funnel"></i> Apply Filter
+            </h2>
+        </div>
+    </div><br>
+    <form
+        class="filter-card mb-4"
+        method="GET"
+    >
+
+        {% if record_type %}
+
+            <input
+                type="hidden"
+                name="type"
+                value="{{ record_type }}"
+            >
+
+        {% endif %}
+
+
+        <div class="row g-2">
+
+            <div class="col-lg-6">
+
+                <input
+                    name="q"
+                    value="{{ q }}"
+                    class="form-control"
+                    placeholder="Search opportunity title / URL / text"
+                >
+
+            </div>
+
+
+            <div class="col-lg-3">
+
+                <select
+                    name="result"
+                    class="form-select"
+                >
+
+                    <option value="">
+                        All Results
+                    </option>
+
+                    <option
+                        value="GENUINE"
+                        {% if result == 'GENUINE' %}
+                            selected
+                        {% endif %}
+                    >
+ 
+                    Genuine
+                    </option>
+
+                    <option
+                        value="SUSPICIOUS"
+                        {% if result == 'SUSPICIOUS' %}
+                            selected
+                        {% endif %}
+                    >
+                        Suspicious
+                    </option>
+
+                    <option
+                        value="FAKE"
+                        {% if result == 'FAKE' %}
+                            selected
+                        {% endif %}
+                    >
+                        Fake
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="col-lg-3 d-flex align-items-end gap-2">
+
+    <button
+        type="submit"
+        class="primary-action"
+    >
+        <i class="bi bi-search"></i>
+        Apply 
+    </button>
+
+    <a
+        href="{% url 'analysis_history' %}{% if record_type %}?type={{ record_type }}{% endif %}"
+        class="ghost-btn"
+    >
+        <i class="bi bi-x-circle"></i>
+        Clear
+    </a>
+
+</div>
+
+        </div>
+
+    </form>
+</section>
+
+    <!-- =====================================================
+         JOB
+    ====================================================== -->
+
+    {% if not record_type or record_type == "job" %}
+
+    <section class="cardx mt-4">
+
+        <div class="profile-card-header">
+
+    <div>
+        <h5 class="fw-bold mb-0">
+            Job Analysis History
+        </h5>
+
+        <small class="text-muted">
+            {% if record_type == "job" %}
+                All job and internship predictions
+            {% else %}
+                Latest 3 job and internship predictions
+            {% endif %}
+        </small>
+    </div>
+
+</div>
+
+        <div class="table-card">
+
+            <div class="table-wrap">
+
+                <table class="table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Date</th>
+                            <th>Opportunity</th>
+                            <th>Result</th>
+                            <th>Score</th>
+                            <th>Risk</th>
+                            <th>View</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for p in predictions %}
+
+                        <tr>
+
+                            <td>
+                                {{ p.created_at|date:'d M Y, H:i' }}
+                            </td>
+
+                            <td>
+
+                                <strong>
+                                    {{ p.job.title|truncatechars:45 }}
+                                </strong>
+
+                                <br>
+
+                                <small class="text-muted">
+                                    {{ p.job.company_name|default:"Company not specified" }}
+                                </small>
+
+                            </td>
+
+                            <td>
+
+                                {% if p.prediction == "GENUINE" %}
+
+                                    <span class="badge bg-success">
+                                        Genuine
+                                    </span>
+
+                                {% elif p.prediction == "FAKE" %}
+
+                                    <span class="badge bg-danger">
+                                        Fake
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        Suspicious
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                {{ p.fraud_score|floatformat:1 }}%
+                            </td>
+
+                            <td>
+
+                                {% if p.fraud_score < 30 %}
+
+                                    <span class="badge bg-success">
+                                        LOW
+                                    </span>
+
+                                {% elif p.fraud_score < 70 %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        MEDIUM
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-danger">
+                                        HIGH
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <a
+                                    href="{% url 'prediction_result' p.id %}"
+                                    class="view-all"
+                                >
+                                   <i class="bi bi-eye"></i>View
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+
+                            <td
+                                colspan="6"
+                                class="text-center text-muted py-5"
+                            >
+                                No matching job predictions.
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        {% if not record_type %}
+
+            <div class="text-end mt-3">
+
+                <a
+                    href="{% url 'analysis_history' %}?type=job"
+                    class="view-all" style="color: #fff !important; background: linear-gradient(135deg, var(--primary), var(--primary2)) !important;"
+                >
+                    View All Job Records <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- =====================================================
+         OCR
+    ====================================================== -->
+
+    {% if not record_type or record_type == "ocr" %}
+
+    <section class="cardx mt-4">
+
+        <div class="profile-card-header">
+
+    <div>
+        <h5 class="fw-bold mb-0">
+            OCR Scanner History
+        </h5>
+
+        <small class="text-muted">
+            {% if record_type == "ocr" %}
+                All OCR document scans
+            {% else %}
+                Latest 3 OCR document scans
+            {% endif %}
+        </small>
+    </div>
+
+</div>
+
+        <div class="table-card">
+
+            <div class="table-wrap">
+
+                <table class="table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Date</th>
+                            <th>Extracted Text</th>
+                            <th>Result</th>
+                            <th>Score</th>
+                            <th>Risk</th>
+                            <th>View</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for scan in ocr_scans %}
+
+                        <tr>
+
+                            <td>
+                                {{ scan.created_at|date:'d M Y, H:i' }}
+                            </td>
+
+                            <td>
+
+                                {% if scan.extracted_text %}
+
+                                    {{ scan.extracted_text|truncatechars:65 }}
+
+                                {% else %}
+
+                                    <span class="text-muted">
+                                        No text detected
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {% if scan.prediction == "GENUINE" or scan.prediction == "Legitimate Job Posting" or scan.prediction == "LEGITIMATE JOB POSTING" or scan.prediction == "SAFE" %}
+
+                                    <span class="badge bg-success">
+                                        Genuine
+                                    </span>
+
+                                {% elif scan.prediction == "FAKE" or scan.prediction == "Fraudulent Job Posting" or scan.prediction == "FRAUDULENT JOB POSTING" or scan.prediction == "FRAUD" or scan.prediction == "DANGEROUS" %}
+
+                                    <span class="badge bg-danger">
+                                        Fake
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        Suspicious
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                {{ scan.fraud_score|floatformat:1 }}%
+                            </td>
+
+                            <td>
+
+                                {% if scan.fraud_score < 30 %}
+
+                                    <span class="badge bg-success">
+                                        LOW
+                                    </span>
+
+                                {% elif scan.fraud_score < 70 %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        MEDIUM
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-danger">
+                                        HIGH
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <a
+                                    href="{% url 'ocr_result' scan.id %}"
+                                    class="view-all"
+                                >
+                                    <i class="bi bi-eye"></i>View
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+
+                            <td
+                                colspan="6"
+                                class="text-center text-muted py-5"
+                            >
+                                No OCR scans found.
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        {% if not record_type %}
+
+            <div class="text-end mt-3">
+
+                <a
+                    href="{% url 'analysis_history' %}?type=ocr"
+                    class="view-all" style="color: #fff !important; background: linear-gradient(135deg, var(--primary), var(--primary2)) !important;"
+                >
+                    View All OCR Records <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- =====================================================
+         URL
+    ====================================================== -->
+
+    {% if not record_type or record_type == "url" %}
+
+    <section class="cardx mt-4">
+
+        <div class="profile-card-header">
+
+    <div>
+        <h5 class="fw-bold mb-0">
+            URL Scanner History
+        </h5>
+
+        <small class="text-muted">
+            {% if record_type == "url" %}
+                All scanned job and internship URLs
+            {% else %}
+                Latest 3 scanned URLs
+            {% endif %}
+        </small>
+    </div>
+
+</div>
+
+
+        <div class="table-card">
+
+            <div class="table-wrap">
+
+                <table class="table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Date</th>
+                            <th>URL</th>
+                            <th>Result</th>
+                            <th>Score</th>
+                            <th>Risk</th>
+                            <th>View</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for scan in url_scans %}
+
+                        <tr>
+
+                            <td>
+                                {{ scan.created_at|date:'d M Y, H:i' }}
+                            </td>
+
+                            <td
+                                class="url-cell"
+                            >
+
+                                {{ scan.url|truncatechars:65 }}
+
+                            </td>
+
+                            <td>
+
+                                {% if scan.result == "GENUINE" or scan.result == "SAFE" or scan.result == "LEGITIMATE" %}
+
+                                    <span class="badge bg-success">
+                                        Genuine
+                                    </span>
+
+                                {% elif scan.result == "FAKE" or scan.result == "DANGEROUS" or scan.result == "FRAUD" or scan.result == "FRAUDULENT" or scan.result == "HIGH RISK" %}
+
+                                    <span class="badge bg-danger">
+                                        Fake
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        Suspicious
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                {{ scan.risk_score|floatformat:1 }}%
+                            </td>
+
+                            <td>
+
+                                {% if scan.risk_score < 30 %}
+
+                                    <span class="badge bg-success">
+                                        LOW
+                                    </span>
+
+                                {% elif scan.risk_score < 70 %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        MEDIUM
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-danger">
+                                        HIGH
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <a
+                                    href="{% url 'url_result' scan.id %}"
+                                    class="view-all"
+                                >
+                                    <i class="bi bi-eye"></i>View
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+
+                            <td
+                                colspan="6"
+                                class="text-center text-muted py-5"
+                            >
+                                No URL scans found.
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        {% if not record_type %}
+
+            <div class="text-end mt-3">
+
+                <a
+                    href="{% url 'analysis_history' %}?type=url"
+                    class="view-all" style="color: #fff !important; background: linear-gradient(135deg, var(--primary), var(--primary2)) !important;"
+                >
+                    View All URL Records <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

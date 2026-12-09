@@ -1,0 +1,454 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Analyze Opportunity | AI FraudGuard
+{% endblock %}
+
+{% block content %}
+
+<div class="content-wrap">
+
+    <!-- BACK TO DASHBOARD -->
+    <div class="mb-3">
+    <button
+        type="button"
+        class="back-dashboard" data-back-url="{% url 'user_dashboard' %}"
+        {% comment %} onclick="goBackOneStep(event);" {% endcomment %}
+    >
+        <i class="bi bi-arrow-left"></i>
+        Back
+    </button>
+</div>
+
+
+    <!-- PAGE HEADER -->
+    <div class="page-head">
+
+        <div>
+
+            <span class="eyebrow">
+                AI OPPORTUNITY ANALYZER
+            </span>
+
+            <h1>
+                Check before you apply.
+            </h1>
+
+            <p>
+                Paste the complete job or internship details.
+                Our calibrated ML model estimates the probability
+                that the opportunity is fraudulent.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- INFO STRIP -->
+    <div class="info-strip">
+
+        <div>
+
+            <i class="bi bi-stars"></i>
+
+            <strong>
+                Calibrated risk scoring
+            </strong>
+
+            <span>
+                Probability is produced by a calibrated Linear SVM,
+                not a raw decision-margin conversion.
+            </span>
+
+        </div>
+
+
+        <span class="secure-pill">
+
+            <i class="bi bi-lock"></i>
+
+            Private analysis
+
+        </span>
+
+    </div>
+
+
+    <!-- FORM -->
+    <form
+        method="post"
+        class="analysis-form"
+    >
+
+        {% csrf_token %}
+
+
+        <!-- SECTION 01 -->
+        <section class="surface form-section">
+
+            <div class="section-title">
+
+                <span class="step">
+                    01
+                </span>
+
+                <div>
+
+                    <h2>
+                        Opportunity basics
+                    </h2>
+
+                    <p>
+                        Tell us what you are considering.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-grid two">
+
+                {% for field in form %}
+
+                    {% if field.name == "title" %}
+
+                        <div class="field-block">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% for error in field.errors %}
+
+                                <small class="field-error">
+                                    {{ error }}
+                                </small>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    {% if field.name == "company_name" %}
+
+                        <div class="field-block">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% for error in field.errors %}
+
+                                <small class="field-error">
+                                    {{ error }}
+                                </small>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    {% if field.name == "job_type" %}
+
+                        <div class="field-block">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% for error in field.errors %}
+
+                                <small class="field-error">
+                                    {{ error }}
+                                </small>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    {% if field.name == "salary" %}
+
+                        <div class="field-block">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% for error in field.errors %}
+
+                                <small class="field-error">
+                                    {{ error }}
+                                </small>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    {% if field.name == "location" %}
+
+                        <div class="field-block">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% for error in field.errors %}
+
+                                <small class="field-error">
+                                    {{ error }}
+                                </small>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    {% if field.name == "experience" %}
+
+                        <div class="field-block">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% for error in field.errors %}
+
+                                <small class="field-error">
+                                    {{ error }}
+                                </small>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    {% if field.name == "education" %}
+
+                        <div class="field-block">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% for error in field.errors %}
+
+                                <small class="field-error">
+                                    {{ error }}
+                                </small>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    {% if field.name == "contact_email" %}
+
+                        <div class="field-block">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% for error in field.errors %}
+
+                                <small class="field-error">
+                                    {{ error }}
+                                </small>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    {% if field.name == "contact_phone" %}
+
+                        <div class="field-block">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% for error in field.errors %}
+
+                                <small class="field-error">
+                                    {{ error }}
+                                </small>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+
+                    {% if field.name == "application_url" %}
+
+                        <div class="field-block">
+
+                            <label for="{{ field.id_for_label }}">
+                                {{ field.label }}
+                            </label>
+
+                            {{ field }}
+
+                            {% for error in field.errors %}
+
+                                <small class="field-error">
+                                    {{ error }}
+                                </small>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- SECTION 02 -->
+        <section class="surface form-section">
+
+            <div class="section-title">
+
+                <span class="step">
+                    02
+                </span>
+
+                <div>
+
+                    <h2>
+                        What does the posting say?
+                    </h2>
+
+                    <p>
+                        More context gives the model stronger evidence.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="field-block">
+
+                <label for="{{ form.description.id_for_label }}">
+                    {{ form.description.label }}
+                </label>
+
+                {{ form.description }}
+
+                {% for error in form.description.errors %}
+
+                    <small class="field-error">
+                        {{ error }}
+                    </small>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- REQUIREMENTS -->
+
+            <div class="field-block mt-3">
+
+                <label for="{{ form.requirements.id_for_label }}">
+                    {{ form.requirements.label }}
+                </label>
+
+                {{ form.requirements }}
+
+                {% for error in form.requirements.errors %}
+
+                    <small class="field-error">
+                        {{ error }}
+                    </small>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- FORM FOOTER -->
+        <div class="form-footer">
+
+            <button
+                class="primary-btn w-100"
+                type="submit"
+            >
+
+                <i class="bi bi-briefcase-fill analyze-icon"></i>
+
+                Analyze with AI
+
+                <i class="bi bi-arrow-right"></i>
+
+            </button>
+        </div>
+
+        <div class="form-footer form-footer-centered">
+
+            <div>
+
+                <i class="bi bi-shield-check"></i>
+
+                <span>
+                    Your data is used only for this analysis and history.
+                </span>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

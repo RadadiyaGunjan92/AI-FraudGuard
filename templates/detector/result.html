@@ -1,0 +1,366 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Analysis Result | AI FraudGuard
+{% endblock %}
+
+{% block content %}
+
+<div class="content-wrap">
+  <div class="mb-3">
+    <button
+        type="button"
+        class="back-dashboard" data-back-url="{% url 'analyze_job' %}"
+        {% comment %} onclick="goBackOneStep(event);" {% endcomment %}
+    >
+        <i class="bi bi-arrow-left"></i>
+        Back
+    </button>
+</div>
+
+    <!-- PAGE HEADER -->
+    <div class="page-head">
+
+        <div>
+            <span class="eyebrow">ANALYSIS COMPLETE</span>
+
+            <h1>
+                {{ prediction.job.title }}
+            </h1>
+
+            <p>
+                {{ prediction.job.company_name }}
+                ·
+                {{ prediction.job.get_job_type_display }}
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- RESULT HERO -->
+    <section
+        class="result-hero
+        {% if prediction.prediction == 'FAKE' %}
+            danger
+        {% elif prediction.prediction == 'SUSPICIOUS' %}
+            warning
+        {% else %}
+            safe
+        {% endif %}"
+    >
+
+        <div class="result-icon">
+
+            {% if prediction.prediction == 'FAKE' %}
+
+                <i class="bi bi-exclamation-triangle"></i>
+
+            {% elif prediction.prediction == 'SUSPICIOUS' %}
+
+                <i class="bi bi-shield-exclamation"></i>
+
+            {% else %}
+
+                <i class="bi bi-shield-check"></i>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="result-copy">
+
+            <span class="result-label">
+                AI assessment
+            </span>
+
+            <h2>
+                {{ prediction.prediction|title }}
+            </h2>
+
+            <p>
+                {{ prediction.explanation }}
+            </p>
+
+        </div>
+
+
+        <div
+            class="score-ring"
+            style="--score: {{ prediction.fraud_score }}"
+        >
+
+            <div>
+
+                <strong>
+                    {{ prediction.fraud_score|floatformat:1 }}%
+                </strong>
+
+                <small>
+                    fraud probability
+                </small>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- METRICS -->
+    <div class="metric-grid">
+
+        <div class="metric-card">
+
+            <span>
+                Risk level
+            </span>
+
+            <strong>
+                {{ prediction.risk_level }}
+            </strong>
+
+            <small>
+                Based on calibrated probability bands
+            </small>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <span>
+                Model confidence
+            </span>
+
+            <strong>
+                {{ prediction.confidence|floatformat:1 }}%
+            </strong>
+
+            <small>
+                Strength of the probability estimate
+            </small>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <span>
+                Assessment type
+            </span>
+
+            <strong>
+                Calibrated SVM
+            </strong>
+
+            <small>
+                TF-IDF + Linear SVM + sigmoid calibration
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <!-- TWO COLUMN RESULT -->
+    <div class="two-col-result">
+
+
+        <!-- EXPLAINABILITY -->
+        <section class="surface">
+
+            <div class="surface-head">
+
+                <div>
+
+                    <span class="eyebrow">
+                        EXPLAINABILITY
+                    </span>
+
+                    <h2>
+                        Why this result?
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- RED FLAGS -->
+            {% for f in red_flags %}
+
+                <div class="signal red">
+
+                    <i class="bi bi-flag-fill"></i>
+
+                    <div>
+
+                        <strong>
+                            Risk signal
+                        </strong>
+
+                        <p>
+                            {{ f.message }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty-signal">
+
+                    <i class="bi bi-check-circle"></i>
+
+                    No rule-based red flags detected.
+
+                </div>
+
+            {% endfor %}
+
+
+            <!-- GREEN FLAGS -->
+            {% for f in green_flags %}
+
+                <div class="signal green">
+
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    <div>
+
+                        <strong>
+                            Positive signal
+                        </strong>
+
+                        <p>
+                            {{ f.message }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+
+        <!-- OPPORTUNITY SNAPSHOT -->
+        <section class="surface">
+
+            <div class="surface-head">
+
+                <div>
+
+                    <span class="eyebrow">
+                        POSTING DETAILS
+                    </span>
+
+                    <h2>
+                        Opportunity snapshot
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <dl class="detail-list">
+
+                <div>
+
+                    <dt>
+                        Location
+                    </dt>
+
+                    <dd>
+                        {{ prediction.job.location|default:'Not provided' }}
+                    </dd>
+
+                </div>
+
+
+                <div>
+
+                    <dt>
+                        Salary / stipend
+                    </dt>
+
+                    <dd>
+                        {{ prediction.job.salary|default:'Not provided' }}
+                    </dd>
+
+                </div>
+
+
+                <div>
+
+                    <dt>
+                        Experience
+                    </dt>
+
+                    <dd>
+                        {{ prediction.job.experience|default:'Not provided' }}
+                    </dd>
+
+                </div>
+
+
+                <div>
+
+                    <dt>
+                        Education
+                    </dt>
+
+                    <dd>
+                        {{ prediction.job.education|default:'Not provided' }}
+                    </dd>
+
+                </div>
+
+
+                <div>
+
+                    <dt>
+                        Application
+                    </dt>
+
+                    <dd class="break">
+                        {{ prediction.job.application_url|default:'Not provided' }}
+                    </dd>
+
+                </div>
+
+            </dl>
+
+        </section>
+
+    </div>
+
+
+    <!-- SAFETY NOTE -->
+    <div class="safety-note">
+
+        <i class="bi bi-shield-lock"></i>
+
+        <div>
+
+            <strong>
+                Never pay to get a job.
+            </strong>
+
+            <span>
+                Do not send registration fees, deposits, OTPs,
+                passwords or banking details to a recruiter.
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

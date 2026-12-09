@@ -1,0 +1,494 @@
+{% extends 'base.html' %}
+
+{% block title %}
+My Profile
+{% endblock %}
+
+{% block content %}
+
+<div class="container-narrow">
+
+    <!-- BACK BUTTON -->
+    <div class="mb-3">
+        <button
+            type="button"
+            class="back-dashboard" data-back-url="{% url 'user_dashboard' %}"
+            {% comment %} onclick="goBackOneStep(event);" {% endcomment %}
+        >
+            <i class="bi bi-arrow-left"></i>
+            Back
+        </button>
+    </div>
+
+
+    <!-- PAGE HEADER -->
+    <div class="page-head">
+
+        <div>
+            <span class="eyebrow">
+                ACCOUNT
+            </span>
+
+            <h1>
+                My Profile
+            </h1>
+
+            <p>
+                Manage your personal information, account details
+                and security settings.
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- PROFILE OVERVIEW -->
+    <div class="profile-card" style="display: flex;
+    align-items: center;
+    gap: 20px; align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 18px;">
+
+        <div class="profile-avatar">
+            {{ request.user.first_name|default:request.user.username|first|upper }}
+        </div>
+
+        <div class="profile-overview-info">
+
+            <h3>
+                {% if request.user.get_full_name %}
+                    {{ request.user.get_full_name }}
+                {% else %}
+                    {{ request.user.username }}
+                {% endif %}
+            </h3>
+
+            <p>
+                <i class="bi bi-envelope"></i>
+                {{ request.user.email|default:'No email added' }}
+            </p>
+
+            <span class="profile-status">
+                <i class="bi bi-check-circle-fill"></i>
+                Active Account
+            </span>
+
+        </div>
+
+        {% comment %} <div class="profile-overview-action">
+
+            <a
+                href="{% url 'edit_profile' %}"
+                class="primary-action"
+            >
+                <i class="bi bi-pencil"></i>
+                Edit Profile
+            </a>
+
+        </div> {% endcomment %}
+
+    </div>
+
+
+    <!-- MAIN ROW -->
+    <div class="row g-4 mt-1">
+
+
+        <!-- PERSONAL INFORMATION -->
+        <div class="col-lg-7">
+
+            <div class="profile-card">
+
+                <div class="profile-card-header">
+
+                    <div>
+                        <h5 class="fw-bold mb-0">
+                            Personal Information
+                        </h5>
+
+                        <small class="text-muted">
+                            Your registered personal details.
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div class="row g-3">
+
+
+                    <!-- FIRST NAME -->
+                    <div class="col-md-6">
+
+                        <div class="profile-detail">
+
+                            <small>
+                                First Name
+                            </small>
+
+                            <strong>
+                                {{ request.user.first_name|default:'—' }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LAST NAME -->
+                    <div class="col-md-6">
+
+                        <div class="profile-detail">
+
+                            <small>
+                                Last Name
+                            </small>
+
+                            <strong>
+                                {{ request.user.last_name|default:'—' }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- USERNAME -->
+                    <div class="col-md-6">
+
+                        <div class="profile-detail">
+
+                            <small>
+                                Username
+                            </small>
+
+                            <strong>
+                                {{ request.user.username }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+                    <div class="col-md-6">
+
+                        <div class="profile-detail">
+
+                            <small>
+                                Email Address
+                            </small>
+
+                            <strong>
+                                {{ request.user.email|default:'—' }}
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="mt-4">
+
+                    <a
+                        href="{% url 'edit_profile' %}"
+                        class="primary-action w-100"
+                    >
+                        <i class="bi bi-pencil"></i>
+                        Edit Personal Information
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACCOUNT SECURITY -->
+        <div class="col-lg-5">
+
+    <div class="profile-card security-card">
+
+        <!-- Account Security Header -->
+        <div class="profile-card-header">
+
+            <div>
+                <h5 class="fw-bold mb-0">
+                    Account Security
+                </h5>
+
+                <small class="text-muted">
+                    Manage your password and account security settings
+                </small>
+            </div>
+
+        </div>
+
+
+        <!-- Security Item -->
+        <div class="security-item">
+
+            <div class="security-item-icon">
+                <i class="bi bi-key"></i>
+            </div>
+
+            <div>
+                <strong>
+                    Password
+                </strong>
+
+                <small>
+                    Your password is protected
+                </small>
+            </div>
+
+        </div>
+
+
+        <!-- Change Password -->
+        <a
+            href="{% url 'change_password' %}"
+            class="primary-action w-100"
+        >
+            <i class="bi bi-key"></i>
+            Change Password
+        </a>
+
+    </div>
+
+</div>
+
+
+    <!-- ACCOUNT INFORMATION -->
+    <div class="profile-card mt-4">
+
+        <div class="profile-card-header">
+            <div>
+
+                <h5 class="fw-bold mb-0">
+                    Account Information
+                </h5>
+
+                <small class="text-muted">
+                    Basic information about your account.
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="row g-3">
+
+
+            <div class="col-md-4">
+
+                <div class="profile-info-box">
+
+                    <i class="bi bi-person-badge"></i>
+
+                    <div>
+                        <small>
+                            Account Username
+                        </small>
+
+                        <strong>
+                            {{ request.user.username }}
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="profile-info-box">
+
+                    <i class="bi bi-envelope"></i>
+
+                    <div>
+                        <small>
+                            Email
+                        </small>
+
+                        <strong>
+                            {{ request.user.email|default:'Not Added' }}
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="profile-info-box">
+
+                    <i class="bi bi-calendar-check"></i>
+
+                    <div>
+                        <small>
+                            Member Since
+                        </small>
+
+                        <strong>
+                            {{ request.user.date_joined|date:"d M Y" }}
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ACCOUNT STATUS -->
+    <div class="profile-card mt-4">
+
+        <div class="profile-card-header">
+
+            <div>
+
+                <h5 class="fw-bold mb-0">
+                    Account Status
+                </h5>
+
+                <small class="text-muted">
+                    Current status of your account.
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="account-status-box">
+
+            <div class="status-left">
+
+                <div class="status-check">
+                    <i class="bi bi-check-lg"></i>
+                </div>
+
+                <div>
+
+                    <strong>
+                        Account is Active
+                    </strong>
+
+                    <p>
+                        Your account is currently active and
+                        available for use.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <span class="active-badge">
+                Active
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- QUICK ACTIONS -->
+    {% comment %} <div class="profile-card mt-4">
+
+        <div class="profile-card-header">
+
+            <div class="profile-card-icon">
+                <i class="bi bi-lightning"></i>
+            </div>
+
+            <div>
+
+                <h5 class="fw-bold mb-0">
+                    Quick Actions
+                </h5>
+
+                <small class="text-muted">
+                    Quickly manage your account.
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+
+                <a
+                    href="{% url 'edit_profile' %}"
+                    class="profile-action-box"
+                >
+
+                    <i class="bi bi-pencil-square"></i>
+
+                    <div>
+                        <strong>
+                            Edit Profile
+                        </strong>
+
+                        <small>
+                            Update your personal information
+                        </small>
+                    </div>
+
+                    <span>
+                        <i class="bi bi-arrow-right"></i>
+                    </span>
+
+                </a>
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <a
+                    href="{% url 'change_password' %}"
+                    class="profile-action-box"
+                >
+
+                    <i class="bi bi-shield-lock"></i>
+
+                    <div>
+                        <strong>
+                            Change Password
+                        </strong>
+
+                        <small>
+                            Update your account password
+                        </small>
+                    </div>
+
+                    <span>
+                        <i class="bi bi-arrow-right"></i>
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div> {% endcomment %}
+
+</div>
+
+{% endblock %}

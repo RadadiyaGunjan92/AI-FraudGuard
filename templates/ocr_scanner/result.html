@@ -1,0 +1,452 @@
+{% extends 'base.html' %}
+
+{% block title %}
+OCR Scan Result | AI FraudGuard
+{% endblock %}
+
+{% block content %}
+
+<div class="content-wrap">
+
+    <!-- BACK TO HISTORY -->
+    <div class="mb-3">
+    <button
+        type="button"
+        class="back-dashboard" data-back-url="{% url 'ocr_scanner' %}"
+        {% comment %} onclick="goBackOneStep(event);" {% endcomment %}
+    >
+        <i class="bi bi-arrow-left"></i>
+        Back
+    </button>
+</div>
+
+
+    <!-- PAGE HEADER -->
+    <div class="page-head">
+
+        <div>
+            <span class="eyebrow">OCR ANALYSIS COMPLETE</span>
+
+            <h1>Document Analysis Result</h1>
+
+            <p>
+                OCR-based job / internship document analysis
+            </p>
+        </div>
+
+    </div>
+
+
+    <!-- RESULT HERO -->
+    <section
+        class="result-hero
+        {% if scan.prediction == 'Fraudulent Job Posting' or scan.prediction == 'FRAUDULENT JOB POSTING' or scan.prediction == 'FAKE' or scan.prediction == 'FRAUD' or scan.prediction == 'FRAUDULENT' %}
+            danger
+        {% elif scan.prediction == 'SUSPICIOUS' or scan.prediction == 'REVIEW' or scan.prediction == 'WARNING' %}
+            warning
+        {% else %}
+            safe
+        {% endif %}"
+    >
+
+        <div class="result-icon">
+
+            {% if scan.prediction == 'Fraudulent Job Posting' or scan.prediction == 'FRAUDULENT JOB POSTING' or scan.prediction == 'FAKE' or scan.prediction == 'FRAUD' or scan.prediction == 'FRAUDULENT' %}
+
+                <i class="bi bi-exclamation-triangle"></i>
+
+            {% elif scan.prediction == 'SUSPICIOUS' or scan.prediction == 'REVIEW' or scan.prediction == 'WARNING' %}
+
+                <i class="bi bi-shield-exclamation"></i>
+
+            {% else %}
+
+                <i class="bi bi-shield-check"></i>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="result-copy">
+
+            <span class="result-label">
+                AI assessment
+            </span>
+
+            <h2>
+
+                {% if scan.prediction == 'Fraudulent Job Posting' or scan.prediction == 'FRAUDULENT JOB POSTING' or scan.prediction == 'FAKE' or scan.prediction == 'FRAUD' or scan.prediction == 'FRAUDULENT' %}
+
+                    Fake
+
+                {% elif scan.prediction == 'SUSPICIOUS' or scan.prediction == 'REVIEW' or scan.prediction == 'WARNING' %}
+
+                    Suspicious
+
+                {% else %}
+
+                    Genuine
+
+                {% endif %}
+
+            </h2>
+
+            <p>
+                {{ message }}
+            </p>
+
+        </div>
+
+
+        <div
+            class="score-ring"
+            style="--score: {{ scan.fraud_score }}"
+        >
+
+            <div>
+
+                <strong>
+                    {{ scan.fraud_score|floatformat:1 }}%
+                </strong>
+
+                <small>
+                    fraud probability
+                </small>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- METRICS -->
+    <div class="metric-grid">
+
+        <div class="metric-card">
+
+            <span>
+                Risk level
+            </span>
+
+            <strong>
+                {{ risk_level }}
+            </strong>
+
+            <small>
+                Based on OCR analysis
+            </small>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <span>
+                Fraud score
+            </span>
+
+            <strong>
+                {{ scan.fraud_score|floatformat:1 }}%
+            </strong>
+
+            <small>
+                Estimated fraud probability
+            </small>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <span>
+                Assessment type
+            </span>
+
+            <strong>
+                OCR Analysis
+            </strong>
+
+            <small>
+                Text extracted from uploaded document
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <!-- TWO COLUMN RESULT -->
+    <div class="two-col-result">
+
+
+        <!-- AI ASSESSMENT -->
+        <section class="surface">
+
+            <div class="surface-head">
+
+                <div>
+
+                    <span class="eyebrow">
+                        EXPLAINABILITY
+                    </span>
+
+                    <h2>
+                        Why this result?
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="signal
+                {% if scan.prediction == 'Fraudulent Job Posting' or scan.prediction == 'FRAUDULENT JOB POSTING' or scan.prediction == 'FAKE' or scan.prediction == 'FRAUD' or scan.prediction == 'FRAUDULENT' %}
+                    red
+                {% elif scan.prediction == 'SUSPICIOUS' or scan.prediction == 'REVIEW' or scan.prediction == 'WARNING' %}
+                    red
+                {% else %}
+                    green
+                {% endif %}
+            ">
+
+                <i class="bi bi-shield-check"></i>
+
+                <div>
+
+                    <strong>
+                        AI Assessment
+                    </strong>
+
+                    <p>
+                        {{ message }}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- RECOMMENDATION -->
+            <div class="signal green">
+
+                <i class="bi bi-lightbulb"></i>
+
+                <div>
+
+                    <strong>
+                        Recommendation
+                    </strong>
+
+                    <p>
+                        {{ recommendation }}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- EXTRACTED TEXT -->
+            <div class="surface-head mt-4">
+
+                <div>
+
+                    <span class="eyebrow">
+                        OCR OUTPUT
+                    </span>
+
+                    <h2>
+                        Extracted Text
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-wrap">
+
+                {% if scan.extracted_text %}
+
+                    <p class="small mb-0">
+                        {{ scan.extracted_text }}
+                    </p>
+
+                {% else %}
+
+                    <p class="text-muted small mb-0">
+                        No text detected from the uploaded document.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        <!-- SCAN DETAILS -->
+        <section class="surface">
+
+            <div class="surface-head">
+
+                <div>
+
+                    <span class="eyebrow">
+                        SCAN DETAILS
+                    </span>
+
+                    <h2>
+                        Document snapshot
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <dl class="detail-list">
+
+                <div>
+
+                    <dt>
+                        Scan date
+                    </dt>
+
+                    <dd>
+                        {{ scan.created_at|date:'d M Y, H:i' }}
+                    </dd>
+
+                </div>
+
+
+                <div>
+
+                    <dt>
+                        Analysis type
+                    </dt>
+
+                    <dd>
+                        OCR Document Scan
+                    </dd>
+
+                </div>
+
+
+                <div>
+
+                    <dt>
+                        Result
+                    </dt>
+
+                    <dd>
+
+                        {% if scan.prediction == 'Fraudulent Job Posting' or scan.prediction == 'FRAUDULENT JOB POSTING' or scan.prediction == 'FAKE' or scan.prediction == 'FRAUD' or scan.prediction == 'FRAUDULENT' %}
+
+                            <span class="badge bg-danger">
+                                <i class="bi bi-shield-exclamation"></i> FAKE
+                            </span>
+
+                        {% elif scan.prediction == 'SUSPICIOUS' or scan.prediction == 'REVIEW' or scan.prediction == 'WARNING' %}
+
+                            <span class="badge bg-warning text-dark">
+                                <i class="bi bi-exclamation-triangle"></i> SUSPICIOUS
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-success">
+                                <i class="bi bi-check-circle-fill"></i> GENUINE
+                            </span>
+
+                        {% endif %}
+
+                    </dd>
+
+                </div>
+
+
+                <div>
+
+                    <dt>
+                        Risk level
+                    </dt>
+
+                    <dd>
+
+                        {% if risk_level == 'LOW' %}
+
+                            <span class="badge bg-success">
+                                LOW
+                            </span>
+
+                        {% elif risk_level == 'MEDIUM' %}
+
+                            <span class="badge bg-warning text-dark">
+                                MEDIUM
+                            </span>
+
+                        {% elif risk_level == 'HIGH' %}
+
+                            <span class="badge bg-danger">
+                                HIGH
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-secondary">
+                                UNKNOWN
+                            </span>
+
+                        {% endif %}
+
+                    </dd>
+
+                </div>
+
+
+                <div>
+
+                    <dt>
+                        Fraud score
+                    </dt>
+
+                    <dd>
+                        {{ scan.fraud_score|floatformat:2 }}%
+                    </dd>
+
+                </div>
+
+            </dl>
+
+
+        </section>
+
+    </div>
+
+
+    <!-- SAFETY NOTE -->
+    <div class="safety-note">
+
+        <i class="bi bi-shield-lock"></i>
+
+        <div>
+
+            <strong>
+                Never pay to get a job.
+            </strong>
+
+            <span>
+                Do not send registration fees, deposits, OTPs,
+                passwords or banking details to a recruiter.
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

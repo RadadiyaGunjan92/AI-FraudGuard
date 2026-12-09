@@ -1,0 +1,303 @@
+{% extends 'base.html' %}
+{% comment %} {% extends 'base.html' %}
+
+{% block title %}Report History | AI FraudGuard{% endblock %}
+
+{% block content %}
+<div class="content-wrap">
+
+    <div class="mb-3">
+        <button type="button" class="back-dashboard" data-back-url="{% url 'reports_dashboard' %}">
+            <i class="bi bi-arrow-left"></i> Back
+        </button>
+    </div>
+
+    <div class="page-head">
+        <div>
+            <span class="eyebrow">REPORTS</span>
+            <h1>Report History</h1>
+            <p>Your latest generated PDF and CSV reports.</p>
+        </div>
+    </div>
+
+    <section class="cardx mt-4">
+        <div class="card-heading">
+            <div>
+                <h2><i class="bi bi-funnel"></i> Apply Filter </h2><br>
+                {% comment %} <p>Filter generated reports from one date to another.</p> {% endcomment %}
+            {% comment %} </div>
+        </div>
+        <form method="get" class="row g-3">
+            <div class="col-md-5">
+                <label class="form-label fw-semibold">From</label>
+                <input type="date" name="from_date" value="{{ from_date }}" class="form-control">
+            </div>
+            <div class="col-md-5">
+                <label class="form-label fw-semibold">To</label>
+                <input type="date" name="to_date" value="{{ to_date }}" class="form-control">
+            </div>
+            <div class="col-md-2 d-flex align-items-end gap-2">
+
+    <button
+        type="submit"
+        class="primary-action"
+    >
+        <i class="bi bi-search"></i>
+        Apply
+    </button>
+
+    <a
+        href="{% url 'report_history' %}"
+        class="ghost-btn"
+    >
+        <i class="bi bi-x-circle"></i>
+        Clear
+    </a>
+
+</div>
+        </form>
+    </section>
+
+    <section class="cardx mt-4">
+        <div class="history-card-header">
+            <div>
+                <h2>PDF Reports</h2>
+                <p>Latest 3 generated PDF reports</p>
+            </div>
+            <span class="history-count">{{ pdf_total }} record{{ pdf_total|pluralize }}</span>
+        </div>
+
+        {% if pdf_reports %}
+        <div class="history-list mt-3">
+            {% for report in pdf_reports %}
+            <div class="history-card history-card-inner">
+                <div class="history-icon"><i class="bi bi-file-earmark-pdf"></i></div>
+                <div class="history-info">
+                    <h3>{{ report.file_name }}</h3>
+                    <p>PDF Report</p>
+                    <small>Generated on {{ report.created_at|date:"d M Y, H:i" }}</small>
+                </div>
+                <div class="history-actions">
+                    <a href="{% url 'view_report' report.id %}" class="view-all">
+                        <i class="bi bi-eye"></i> View
+                    </a>
+                    <a href="{% url 'download_report' report.id %}" class="view-all">
+                        <i class="bi bi-download"></i> Download
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-signal mt-3">
+            <i class="bi bi-file-earmark-x"></i>
+            <div><strong>No PDF reports yet</strong><p>Your generated PDF reports will appear here.</p></div>
+        </div>
+        {% endif %}
+
+        <div class="d-flex justify-content-end mt-3">
+            <a href="{% url 'report_records' 'PDF' %}" class="view-all" style="background: linear-gradient(135deg, var(--primary), var(--primary2)) !important; color: #ffffff;">
+                View All PDF Records <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <section class="cardx mt-4">
+        <div class="history-card-header">
+            <div>
+                <h2>CSV Reports</h2>
+                <p>Latest 3 generated CSV reports</p>
+            </div>
+            <span class="history-count">{{ csv_total }} record{{ csv_total|pluralize }}</span>
+        </div>
+
+        {% if csv_reports %}
+        <div class="history-list mt-3">
+            {% for report in csv_reports %}
+            <div class="history-card history-card-inner">
+                <div class="history-icon"><i class="bi bi-file-earmark-spreadsheet"></i></div>
+                <div class="history-info">
+                    <h3>{{ report.file_name }}</h3>
+                    <p>CSV Report</p>
+                    <small>Generated on {{ report.created_at|date:"d M Y, H:i" }}</small>
+                </div>
+                <div class="history-actions">
+                    <a href="{% url 'view_report' report.id %}" class="view-all">
+                        <i class="bi bi-eye"></i> View
+                    </a>
+                    <a href="{% url 'download_report' report.id %}" class="view-all">
+                        <i class="bi bi-download"></i> Download
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-signal mt-3">
+            <i class="bi bi-file-earmark-x"></i>
+            <div><strong>No CSV reports yet</strong><p>Your generated CSV reports will appear here.</p></div>
+        </div>
+        {% endif %}
+
+        <div class="d-flex justify-content-end mt-3">
+            <a href="{% url 'report_records' 'CSV' %}" class="view-all" style="background: linear-gradient(135deg, var(--primary), var(--primary2)) !important; color: #ffffff;">
+                View All CSV Records <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+</div>
+{% endblock %} {% endcomment %}
+
+
+
+
+
+
+{% block title %}Report History | AI FraudGuard{% endblock %}
+
+{% block content %}
+<div class="content-wrap">
+
+    <div class="mb-3">
+        <button type="button" class="back-dashboard" data-back-url="{% url 'reports_dashboard' %}">
+            <i class="bi bi-arrow-left"></i> Back
+        </button>
+    </div>
+
+    <div class="page-head">
+        <div>
+            <span class="eyebrow">REPORTS</span>
+            <h1>Report History</h1>
+            <p>Your latest generated PDF and CSV reports.</p>
+        </div>
+    </div>
+
+    <section class="cardx mt-4">
+        <div class="card-heading">
+            <div>
+                <h2><i class="bi bi-funnel"></i> Apply Filter </h2><br>
+                {% comment %} <p>Filter generated reports from one date to another.</p> {% endcomment %}
+            </div>
+        </div>
+        <form method="get" class="row g-3">
+            <div class="col-md-5">
+                <label class="form-label fw-semibold">From</label>
+                <input type="date" name="from_date" value="{{ from_date }}" class="form-control">
+            </div>
+            <div class="col-md-5">
+                <label class="form-label fw-semibold">To</label>
+                <input type="date" name="to_date" value="{{ to_date }}" class="form-control">
+            </div>
+            <div class="col-md-2 d-flex align-items-end gap-2">
+
+    <button
+        type="submit"
+        class="primary-action"
+    >
+        <i class="bi bi-search"></i>
+        Apply
+    </button>
+
+    <a
+        href="{% url 'report_history' %}"
+        class="ghost-btn"
+    >
+        <i class="bi bi-x-circle"></i>
+        Clear
+    </a>
+
+</div>
+        </form>
+    </section>
+
+    <section class="cardx mt-4">
+        <div class="history-card-header">
+            <div>
+                <h2>PDF Reports</h2>
+                <p>Latest 3 generated PDF reports</p>
+            </div>
+            <span class="history-count">{{ pdf_total }} record{{ pdf_total|pluralize }}</span>
+        </div>
+
+        {% if pdf_reports %}
+        <div class="history-list mt-3">
+            {% for report in pdf_reports %}
+            <div class="history-card history-card-inner">
+                <div class="history-icon"><i class="bi bi-file-earmark-pdf"></i></div>
+                <div class="history-info">
+                    <h3>{{ report.file_name }}</h3>
+                    <p>PDF Report</p>
+                    <small>Generated on {{ report.created_at|date:"d M Y, H:i" }}</small>
+                </div>
+                <div class="history-actions">
+                    <a href="{% url 'view_report' report.id %}" class="view-all">
+                        <i class="bi bi-eye"></i> View
+                    </a>
+                    <a href="{% url 'download_report' report.id %}" class="view-all" data-file-download>
+                        <i class="bi bi-download"></i> Download
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-signal mt-3">
+            <i class="bi bi-file-earmark-x"></i>
+            <div><strong>No PDF reports yet</strong><p>Your generated PDF reports will appear here.</p></div>
+        </div>
+        {% endif %}
+
+        <div class="d-flex justify-content-end mt-3">
+            <a href="{% url 'report_records' 'PDF' %}" class="view-all" style="background: linear-gradient(135deg, var(--primary), var(--primary2)) !important; color: #ffffff;">
+                View All PDF Records <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+    <section class="cardx mt-4">
+        <div class="history-card-header">
+            <div>
+                <h2>CSV Reports</h2>
+                <p>Latest 3 generated CSV reports</p>
+            </div>
+            <span class="history-count">{{ csv_total }} record{{ csv_total|pluralize }}</span>
+        </div>
+
+        {% if csv_reports %}
+        <div class="history-list mt-3">
+            {% for report in csv_reports %}
+            <div class="history-card history-card-inner">
+                <div class="history-icon"><i class="bi bi-file-earmark-spreadsheet"></i></div>
+                <div class="history-info">
+                    <h3>{{ report.file_name }}</h3>
+                    <p>CSV Report</p>
+                    <small>Generated on {{ report.created_at|date:"d M Y, H:i" }}</small>
+                </div>
+                <div class="history-actions">
+                    <a href="{% url 'view_report' report.id %}" class="view-all">
+                        <i class="bi bi-eye"></i> View
+                    </a>
+                    <a href="{% url 'download_report' report.id %}" class="view-all" data-file-download>
+                        <i class="bi bi-download"></i> Download
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-signal mt-3">
+            <i class="bi bi-file-earmark-x"></i>
+            <div><strong>No CSV reports yet</strong><p>Your generated CSV reports will appear here.</p></div>
+        </div>
+        {% endif %}
+
+        <div class="d-flex justify-content-end mt-3">
+            <a href="{% url 'report_records' 'CSV' %}" class="view-all" style="background: linear-gradient(135deg, var(--primary), var(--primary2)) !important; color: #ffffff;">
+                View All CSV Records <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </section>
+
+</div>
+{% endblock %}

@@ -1,0 +1,646 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | AI FraudGuard{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-shell">
+
+  <!-- =====================================================
+       DASHBOARD HEADER
+  ====================================================== -->
+
+  <div class="dashboard-head">
+
+    <div>
+      <div class="eyebrow">AI-POWERED CAREER SAFETY</div>
+
+      <h1>
+        Good to see you,
+        {{ request.user.first_name|default:request.user.username }} 👋
+      </h1>
+
+      <p>
+        Analyze jobs and internships, detect fraud signals,
+        and make safer career decisions.
+      </p>
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       STAT CARDS
+  ====================================================== -->
+
+  <div class="stat-grid">
+
+    <!-- Total -->
+    <div class="dash-stat">
+
+      <div class="stat-top">
+        <span class="stat-icon blue">◈</span>
+        <span class="stat-label">TOTAL ANALYSES</span>
+      </div>
+
+      <div class="stat-number">
+        {{ total_analyses }}
+      </div>
+
+      <div class="stat-note">
+        AI job & internship checks
+      </div>
+
+    </div>
+
+
+    <!-- Genuine -->
+    <div class="dash-stat">
+
+      <div class="stat-top">
+        <span class="stat-icon green"><i class="bi bi-check-lg"></i></span>
+        <span class="stat-label">GENUINE</span>
+      </div>
+
+      <div class="stat-number">
+        {{ genuine_count }}
+      </div>
+
+      <div class="stat-note positive">
+        Lower-risk opportunities
+      </div>
+
+    </div>
+
+
+    <!-- Fake -->
+    <div class="dash-stat">
+
+      <div class="stat-top">
+        <span class="stat-icon red">!</span>
+        <span class="stat-label">FAKE DETECTED</span>
+      </div>
+
+      <div class="stat-number">
+        {{ fake_count }}
+      </div>
+
+      <div class="stat-note danger">
+        Potentially fraudulent
+      </div>
+
+    </div>
+
+
+    <!-- Average -->
+    <div class="dash-stat">
+
+      <div class="stat-top">
+        <span class="stat-icon amber">◒</span>
+        <span class="stat-label">AVG. FRAUD SCORE</span>
+      </div>
+
+      <div class="stat-number">
+        {{ average_score }}<small>%</small>
+      </div>
+
+      <div class="stat-note">
+        Across your analyses
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       DASHBOARD GRID
+  ====================================================== -->
+
+  <div class="dashboard-grid">
+
+    <!-- Detection Overview -->
+
+    <section class="dash-card chart-card">
+
+    <div class="profile-card-header">
+
+        <div>
+            <h5 class="fw-bold mb-0">
+                Detection Overview
+            </h5>
+
+            <small class="text-muted">
+                Distribution of your analyzed opportunities
+            </small>
+        </div>
+
+        <span class="mini-badge">
+            LIVE DATA
+        </span>
+
+    </div>
+
+
+    <div class="chart-area">
+        <canvas id="detectionChart"></canvas>
+    </div>
+
+</section>
+
+    <!-- Quick Actions -->
+
+<section class="dash-card tools-card">
+
+    <div class="profile-card-header">
+
+        <div>
+            <h5 class="fw-bold mb-0">
+                Quick Actions
+            </h5>
+
+            <small class="text-muted">
+                Start a security check
+            </small>
+        </div>
+
+    </div>
+
+
+    <a
+        class="tool-item primary"
+        href="{% url 'analyze_job' %}"
+    >
+
+        <span class="tool-icon"><i class="bi bi-briefcase"></i></span>
+
+        <span>
+            <b>Analyze Job / Internship</b>
+            <small>Check description with AI</small>
+        </span>
+
+        <strong><i class="bi bi-arrow-right"></i></strong>
+
+    </a>
+
+
+    <a
+        class="tool-item"
+        href="{% url 'scan_url' %}"
+    >
+
+        <span class="tool-icon">
+            <i class="bi bi-globe2"></i>
+        </span>
+
+        <span>
+            <b>Scan Application URL</b>
+            <small>Check suspicious links</small>
+        </span>
+
+        <strong><i class="bi bi-arrow-right"></i></strong>
+
+    </a>
+
+
+    <a
+        class="tool-item"
+        href="{% url 'ocr_scanner' %}"
+    >
+
+        <span class="tool-icon">
+            <i class="bi bi-file-earmark-text"></i>
+        </span>
+
+        <span>
+            <b>Scan Document</b>
+            <small>Extract and analyze text</small>
+        </span>
+
+        <strong><i class="bi bi-arrow-right"></i></strong>
+
+    </a>
+
+
+    <a
+        class="tool-item"
+        href="{% url 'reports_dashboard' %}"
+    >
+
+        <span class="tool-icon">
+            <i class="bi bi-bar-chart-line"></i>
+        </span>
+
+        <span>
+            <b>View Analytics</b>
+            <small>Explore reports and trends</small>
+        </span>
+
+        <strong><i class="bi bi-arrow-right"></i></strong>
+
+    </a>
+
+</section>
+
+  </div>
+
+
+<!-- =====================================================
+     RECENT PREDICTIONS
+====================================================== -->
+
+<div class="cardx mt-4">
+
+    <!-- HEADER -->
+    <div class="profile-card-header">
+
+        <div>
+            <h5 class="fw-bold mb-0">
+                Recent Predictions
+            </h5>
+
+            <small class="text-muted">
+                Latest 3 job, OCR and URL analyses
+            </small>
+        </div>
+
+    </div>
+
+
+    <!-- TABLE -->
+    <div class="table-wrap">
+
+        <table class="table">
+
+            <thead>
+
+                <tr>
+
+                    <th>Date</th>
+
+                    <th>Type</th>
+
+                    <th>Analysis</th>
+
+                    <th>Result</th>
+
+                    <th>Score</th>
+
+                    <th>Risk</th>
+
+                    <th>View</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            {% for item in recent_items %}
+
+                <tr>
+
+                    <!-- =================================
+                         DATE
+                    ================================== -->
+                    <td>
+                        {{ item.date|date:'d M Y, H:i' }}
+                    </td>
+
+
+                    <!-- =================================
+                         TYPE
+                    ================================== -->
+                    <td>
+
+                        {% if item.type == "JOB" %}
+
+                            <span class="badge bg-primary">
+                                <i class="bi bi-briefcase-fill"></i> JOB
+                            </span>
+
+                        {% elif item.type == "OCR" %}
+
+                            <span class="badge bg-info text-dark">
+                                <i class="bi bi-file-earmark-text"></i> OCR
+                            </span>
+
+                        {% elif item.type == "URL" %}
+
+                            <span class="badge bg-secondary">
+                                <i class="bi bi-globe2"></i> URL
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- =================================
+                         ANALYSIS
+                    ================================== -->
+                    <td>
+
+                        <b>
+                            {{ item.title|truncatechars:50 }}
+                        </b>
+
+                        {% if item.subtitle %}
+
+                            <br>
+
+                            <small class="text-muted">
+                                {{ item.subtitle|truncatechars:45 }}
+                            </small>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- =================================
+                         RESULT
+                    ================================== -->
+                    <td>
+
+                        {% if item.result == "GENUINE" %}
+
+                            <span class="badge bg-success">
+                                <i class="bi bi-check-circle-fill"></i> Genuine
+                            </span>
+
+                        {% elif item.result == "FAKE" %}
+
+                            <span class="badge bg-danger">
+                                <i class="bi bi-shield-exclamation"></i> Fake
+                            </span>
+
+                        {% elif item.result == "SUSPICIOUS" %}
+
+                            <span class="badge bg-warning text-dark">
+                                <i class="bi bi-exclamation-triangle"></i> Suspicious
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-secondary">
+                                {{ item.result }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- =================================
+                         SCORE
+                    ================================== -->
+                    <td>
+
+                        <strong>
+                            {{ item.score|floatformat:1 }}%
+                        </strong>
+
+                    </td>
+
+
+                    <!-- =================================
+                         RISK
+                    ================================== -->
+                    <td>
+
+                        {% if item.risk == "LOW" %}
+
+                            <span class="badge bg-success">
+                                LOW
+                            </span>
+
+                        {% elif item.risk == "MEDIUM" %}
+
+                            <span class="badge bg-warning text-dark">
+                                MEDIUM
+                            </span>
+
+                        {% elif item.risk == "HIGH" %}
+
+                            <span class="badge bg-danger">
+                                HIGH
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-secondary">
+                                {{ item.risk }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- =================================
+                         VIEW
+                    ================================== -->
+                    <td>
+
+                        {% if item.type == "JOB" %}
+
+                            <a
+                                href="{% url 'prediction_result' item.id %}"
+                                class="view-all"
+                            >
+                            <i class="bi bi-eye"></i>
+                                View
+                            </a>
+
+
+                        {% elif item.type == "OCR" %}
+
+                            <a
+                                href="{% url 'ocr_result' item.id %}"
+                                class="view-all"
+                            >
+                                <i class="bi bi-eye"></i>View
+                            </a>
+
+
+                        {% elif item.type == "URL" %}
+
+                            <a
+                                href="{% url 'url_result' item.id %}"
+                                class="view-all"
+                            >
+                                <i class="bi bi-eye"></i>View
+                            </a>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+
+            {% empty %}
+
+                <tr>
+
+                    <td
+                        colspan="7"
+                        class="empty"
+                    >
+                        No recent analyses found.
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- VIEW ALL -->
+    <div class="d-flex justify-content-end mt-3">
+
+        <a
+            href="{% url 'analysis_history' %}"
+            class="view-all" 
+            {% comment %} style="background: #5b7cf0; color: #ffffff;" {% endcomment %}
+            style="color: #fff !important; background: linear-gradient(135deg, var(--primary), var(--primary2)) !important;"
+        >
+            View all History
+            <i class="bi bi-arrow-right"></i>
+        </a>
+
+    </div>
+
+</div>
+
+
+  <br>
+
+
+  <!-- =====================================================
+       SAFETY BANNER
+  ====================================================== -->
+
+  <div class="safety-banner">
+
+    <div class="shield">
+      <i class="bi bi-check-lg"></i>
+    </div>
+
+    <div>
+
+      <b>
+        Stay protected from recruitment fraud
+      </b>
+
+      <p style="opacity: .8; color: #fff !important; background: linear-gradient(135deg, var(--primary), !important;">
+        Never pay an employer to apply, share OTPs/passwords,
+        or send money for a job offer.
+      </p>
+
+    </div>
+
+    <a href="{% url 'reports_dashboard' %}">
+      View insights <i class="bi bi-arrow-right"></i>
+    </a>
+
+  </div>
+
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+<script>
+
+const ctx = document.getElementById('detectionChart');
+
+if (ctx) {
+
+  new Chart(ctx, {
+
+    type: 'doughnut',
+
+    data: {
+
+      labels: [
+        'Genuine',
+        'Suspicious',
+        'Fake'
+      ],
+
+      datasets: [
+
+        {
+
+          data: [
+            {{ genuine_count }},
+            {{ suspicious_count }},
+            {{ fake_count }}
+          ],
+
+          borderWidth: 0,
+
+          backgroundColor: [
+            '#15966a',
+            '#e0a11b',
+            '#d94b55'
+          ]
+
+        }
+
+      ]
+
+    },
+
+    options: {
+
+      responsive: true,
+
+      maintainAspectRatio: false,
+
+      cutout: '72%',
+
+      plugins: {
+
+        legend: {
+
+          position: 'bottom',
+
+          labels: {
+
+            usePointStyle: true,
+
+            padding: 22,
+
+            font: {
+              size: 12
+            }
+
+          }
+
+        }
+
+      }
+
+    }
+
+  });
+
+}
+
+</script>
+
+{% endblock %}

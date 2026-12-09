@@ -1,0 +1,361 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ page_title }} | AI FraudGuard
+{% endblock %}
+
+{% block content %}
+
+<div class="container-narrow admin-user-form-page">
+
+    <!-- BACK -->
+    <div class="mb-3">
+
+        <button
+            type="button"
+            class="back-dashboard"
+            data-back-url="{% url 'admin_users' %}"
+        >
+            <i class="bi bi-arrow-left"></i>
+            Back
+        </button>
+
+    </div>
+
+
+    <!-- HEADER -->
+    <div class="page-head">
+
+        <div>
+
+            <span class="eyebrow">
+                ADMINISTRATION
+            </span>
+
+            <h1>
+                {{ page_title }}
+            </h1>
+
+            <p>
+                {{ page_subtitle }}
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- FORM CARD -->
+    <div class="admin-form-card">
+
+        <form method="post">
+
+            {% csrf_token %}
+
+
+            {% if form.non_field_errors %}
+
+                <div class="admin-form-error">
+
+                    {% for error in form.non_field_errors %}
+
+                        <div>
+                            {{ error }}
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- ACCOUNT INFORMATION -->
+            <div class="admin-form-section">
+
+                <div class="admin-form-section-head">
+
+                    <div class="admin-form-section-icon">
+                        <i class="bi bi-person-badge-fill"></i>
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Account Information
+                        </h2>
+
+                        <p>
+                            Basic account details.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label class="admin-form-label">
+                            Username
+                        </label>
+
+                        {{ form.username }}
+
+                        {% for error in form.username.errors %}
+
+                            <small class="admin-field-error">
+                                {{ error }}
+                            </small>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="admin-form-label">
+                            Email
+                        </label>
+
+                        {{ form.email }}
+
+                        {% for error in form.email.errors %}
+
+                            <small class="admin-field-error">
+                                {{ error }}
+                            </small>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="admin-form-label">
+                            First Name
+                        </label>
+
+                        {{ form.first_name }}
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="admin-form-label">
+                            Last Name
+                        </label>
+
+                        {{ form.last_name }}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            {% if not is_edit %}
+
+            <!-- PASSWORD -->
+            <div class="admin-form-section">
+
+                <div class="admin-form-section-head">
+
+                    <div class="admin-form-section-icon">
+                        <i class="bi bi-key-fill"></i>
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Password
+                        </h2>
+
+                        <p>
+                            Set the initial password for this account.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label class="admin-form-label">
+                            Password
+                        </label>
+
+                        {{ form.password }}
+
+                        {% for error in form.password.errors %}
+
+                            <small class="admin-field-error">
+                                {{ error }}
+                            </small>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <label class="admin-form-label">
+                            Confirm Password
+                        </label>
+
+                        {{ form.confirm_password }}
+
+                        {% for error in form.confirm_password.errors %}
+
+                            <small class="admin-field-error">
+                                {{ error }}
+                            </small>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- ACCESS CONTROL -->
+            <div class="admin-form-section">
+
+                <div class="admin-form-section-head">
+
+                    <div class="admin-form-section-icon">
+                        <i class="bi bi-shield-lock-fill"></i>
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            Access Control
+                        </h2>
+
+                        <p>
+                            Configure account access and administrator permissions.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="admin-permission-grid">
+
+                    <label class="admin-check-card">
+
+                        {{ form.is_active }}
+
+                        <span>
+
+                            <strong>
+                                Active Account
+                            </strong>
+
+                            <small>
+                                User can log into the platform.
+                            </small>
+
+                        </span>
+
+                    </label>
+
+
+                    <label class="admin-check-card">
+
+                        {{ form.is_staff }}
+
+                        <span>
+
+                            <strong>
+                                Administrator
+                            </strong>
+
+                            <small>
+                                Gives access to administrator areas.
+                            </small>
+
+                        </span>
+
+                    </label>
+
+
+                    <label class="admin-check-card">
+
+                        {{ form.is_superuser }}
+
+                        <span>
+
+                            <strong>
+                                Super Admin
+                            </strong>
+
+                            <small>
+                                Full Django administrator permissions.
+                            </small>
+
+                        </span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTIONS -->
+            <div class="d-flex flex-wrap gap-2 mt-4">
+
+                <button
+                    type="submit"
+                    class="primary-action" style="width:50%;"
+                    style="background: linear-gradient(135deg, var(--primary), var(--primary2)) !important;"
+                >
+
+                    {% if is_edit %}
+
+                        <i class="bi bi-check2-circle"></i>
+                        Save Changes
+
+                    {% else %}
+
+                        <i class="bi bi-person-plus-fill"></i>
+                        Create User
+
+                    {% endif %}
+
+                </button>
+
+                <a
+                    href="{% url 'admin_users' %}"
+                    class="ghost-btn" style="width:50%;"
+                >
+                <i class="bi bi-x-circle"></i>
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

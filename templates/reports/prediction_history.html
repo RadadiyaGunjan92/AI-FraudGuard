@@ -1,0 +1,220 @@
+{% extends 'base.html' %}
+{% block title %}Prediction History | AI FraudGuard{% endblock %}
+{% block content %}
+<div class="content-wrap">
+  <div class="mb-3">
+    <button
+      type="button"
+      class="back-dashboard"
+      data-back-url="{% url 'reports_dashboard' %}"
+    >
+      <i class="bi bi-arrow-left"></i> Back
+    </button>
+  </div>
+
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">INSIGHTS</span>
+      <h1>Prediction History</h1>
+      <p>Latest job, OCR and URL analysis records from your account.</p>
+    </div>
+  </div>
+
+  <section class="history-card">
+    <div class="history-card-header">
+      <div>
+        <h2><i class="bi bi-search"></i> Job Analysis History</h2>
+        <p>Latest 3 job and internship predictions</p>
+      </div>
+      <a href="{% url 'analysis_history' %}?type=job" class="view-all"
+        >View All Job Records <i class="bi bi-arrow-right"></i
+      ></a>
+    </div>
+    {% if predictions %}
+    <div class="table-card">
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Opportunity</th>
+              <th>Company</th>
+              <th>Result</th>
+              <th>Score</th>
+              <th>Risk</th>
+              <th>View</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in predictions %}
+            <tr>
+              <td>{{ p.created_at|date:'d M Y, H:i' }}</td>
+              <td><strong>{{ p.job.title|truncatechars:45 }}</strong></td>
+              <td>{{ p.job.company_name|default:'Company not specified' }}</td>
+              <td>
+                {% if p.prediction == 'GENUINE' %}<span class="badge bg-success"
+                  >Genuine</span
+                >{% elif p.prediction == 'FAKE' %}<span class="badge bg-danger"
+                  >Fake</span
+                >{% else %}<span class="badge bg-warning text-dark"
+                  >Suspicious</span
+                >{% endif %}
+              </td>
+              <td>{{ p.fraud_score|floatformat:1 }}%</td>
+              <td>{{ p.risk_level }}</td>
+              <td>
+                <a href="{% url 'prediction_result' p.id %}" class="view-all"
+                  >View</a
+                >
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% else %}
+    <div class="empty-signal mt-3">
+      <i class="bi bi-briefcase"></i>
+      <div>
+        <strong>No recent job predictions</strong>
+        <p>Your latest job and internship predictions will appear here.</p>
+      </div>
+    </div>
+    {% endif %}
+  </section>
+
+  <section class="history-card">
+    <div class="history-card-header">
+      <div>
+        <h2><i class="bi bi-file-earmark-text"></i> OCR Scanner History</h2>
+        <p>Latest 3 OCR document scans</p>
+      </div>
+      <a href="{% url 'analysis_history' %}?type=ocr" class="view-all"
+        >View All OCR Records <i class="bi bi-arrow-right"></i
+      ></a>
+    </div>
+    {% if ocr_scans %}
+    <div class="table-card">
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Extracted Text</th>
+              <th>Result</th>
+              <th>Score</th>
+              <th>Risk</th>
+              <th>View</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for scan in ocr_scans %}
+            <tr>
+              <td>{{ scan.created_at|date:'d M Y, H:i' }}</td>
+              <td>
+                {{ scan.extracted_text|default:'No text
+                detected'|truncatechars:65 }}
+              </td>
+              <td>
+                {% if scan.prediction == 'GENUINE' or scan.prediction == 'Legitimate Job Posting' or scan.prediction == 'LEGITIMATE JOB POSTING' or scan.prediction == 'SAFE' %}
+                  <span class="badge bg-success">Genuine</span>
+                {% elif scan.prediction == 'FAKE' or scan.prediction == 'Fraudulent Job Posting' or scan.prediction == 'FRAUDULENT JOB POSTING' or scan.prediction == 'FRAUD' or scan.prediction == 'DANGEROUS' %}
+                  <span class="badge bg-danger">Fake</span>
+                {% else %}
+                  <span class="badge bg-warning text-dark">Suspicious</span>
+                {% endif %}
+              </td>
+              <td>{{ scan.fraud_score|floatformat:1 }}%</td>
+              <td>
+                {% if scan.fraud_score < 30 %}LOW{% elif scan.fraud_score < 70
+                %}MEDIUM{% else %}HIGH{% endif %}
+              </td>
+              <td>
+                <a href="{% url 'ocr_result' scan.id %}" class="view-all"
+                  >View</a
+                >
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% else %}
+    <div class="empty-signal mt-3">
+      <i class="bi bi-file-earmark-text"></i>
+      <div>
+        <strong>No recent OCR predictions</strong>
+        <p>Your latest OCR document scans will appear here.</p>
+      </div>
+    </div>
+    {% endif %}
+  </section>
+
+  <section class="history-card">
+    <div class="history-card-header">
+      <div>
+        <h2><i class="bi bi-globe2"></i> URL Scanner History</h2>
+        <p>Latest 3 scanned job and internship URLs</p>
+      </div>
+      <a href="{% url 'analysis_history' %}?type=url" class="view-all"
+        >View All URL Records <i class="bi bi-arrow-right"></i
+      ></a>
+    </div>
+    {% if url_scans %}
+    <div class="table-card">
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>URL</th>
+              <th>Result</th>
+              <th>Score</th>
+              <th>Risk</th>
+              <th>View</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for scan in url_scans %}
+            <tr>
+              <td>{{ scan.created_at|date:'d M Y, H:i' }}</td>
+              <td class="url-cell">{{ scan.url|truncatechars:65 }}</td>
+              <td>
+                {% if scan.result == 'GENUINE' or scan.result == 'SAFE' or scan.result == 'LEGITIMATE' %}
+                  <span class="badge bg-success">Genuine</span>
+                {% elif scan.result == 'FAKE' or scan.result == 'FRAUD' or scan.result == 'DANGEROUS' %}
+                  <span class="badge bg-danger">Fake</span>
+                {% else %}
+                  <span class="badge bg-warning text-dark">Suspicious</span>
+                {% endif %}
+              </td>
+              <td>{{ scan.risk_score|floatformat:1 }}%</td>
+              <td>
+                {% if scan.risk_score < 30 %}LOW{% elif scan.risk_score < 70
+                %}MEDIUM{% else %}HIGH{% endif %}
+              </td>
+              <td>
+                <a href="{% url 'url_result' scan.id %}" class="view-all"
+                  ><i class="bi bi-eye"></i>View</a
+                >
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% else %}
+    <div class="empty-signal mt-3">
+      <i class="bi bi-globe2"></i>
+      <div>
+        <strong>No recent URL predictions</strong>
+        <p>Your latest URL security scans will appear here.</p>
+      </div>
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

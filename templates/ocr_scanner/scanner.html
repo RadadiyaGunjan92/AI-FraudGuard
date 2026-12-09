@@ -1,0 +1,285 @@
+{% extends 'base.html' %}
+
+{% block title %}
+OCR Scanner | AI FraudGuard
+{% endblock %}
+
+{% block content %}
+
+<div class="content-wrap">
+
+    <div class="mb-3">
+    <button
+        type="button"
+        class="back-dashboard" data-back-url="{% url 'user_dashboard' %}"
+        {% comment %} onclick="goBackOneStep(event);" {% endcomment %}
+    >
+        <i class="bi bi-arrow-left"></i>
+        Back
+    </button>
+</div>
+
+
+    <div class="page-head">
+
+        <div>
+
+            <span class="eyebrow">
+                DOCUMENT INTELLIGENCE
+            </span>
+
+            <h1>
+                Scan a job screenshot.
+            </h1>
+
+            <p>
+                Upload a clear screenshot or image. OCR extracts
+                the posting text and sends it through the same
+                calibrated AI detector.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="two-col-result">
+
+        <section class="surface">
+
+            <div class="section-title">
+
+                <span class="step">
+                    01
+                </span>
+
+                <div>
+
+                    <h2>
+                        Upload document
+                    </h2>
+
+                    <p>
+                        PNG, JPG, JPEG and other supported image formats.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form
+                method="post"
+                enctype="multipart/form-data"
+            >
+
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="field-error mb-2">{{ form.non_field_errors }}</div>
+                {% endif %}
+
+                <div class="upload-box">
+
+                    <i class="bi bi-cloud-arrow-up"></i>
+
+                    <strong>
+                        Choose a job or internship image
+                    </strong>
+
+                    <span>
+                        Use a clear, readable screenshot for better OCR.
+                    </span>
+
+                    {{ form.image }}
+                    {% for error in form.image.errors %}
+                        <div class="field-error mt-2">{{ error }}</div>
+                    {% endfor %}
+
+                </div>
+
+
+                <button
+                    class="primary-btn w-100 mt-3"
+                    type="submit"
+                >
+
+                    <i class="bi bi-magic"></i>
+
+                    Extract & analyze
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <section class="surface">
+
+            <div class="surface-head">
+
+                <span class="eyebrow">
+                    HOW IT WORKS
+                </span>
+
+                <h2>
+                    Three-stage analysis
+                </h2>
+
+            </div>
+
+
+            <div class="signal green">
+
+                <i class="bi bi-file-text"></i>
+
+                <div>
+
+                    <strong>
+                        1. OCR extraction
+                    </strong>
+
+                    <p>
+                        Readable text is extracted from the uploaded image.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="signal green">
+
+                <i class="bi bi-cpu"></i>
+
+                <div>
+
+                    <strong>
+                        2. Calibrated AI
+                    </strong>
+
+                    <p>
+                        TF-IDF and calibrated Linear SVM estimate fraud probability.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="signal green">
+
+                <i class="bi bi-clipboard-check"></i>
+
+                <div>
+
+                    <strong>
+                        3. Explainable result
+                    </strong>
+
+                    <p>
+                        Risk level and verification guidance are shown.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    {% if result %}
+
+    <section class="surface mt-3">
+
+        <div class="surface-head">
+
+            <span class="eyebrow">
+                LATEST SCAN
+            </span>
+
+            <h2>
+                OCR result
+            </h2>
+
+        </div>
+
+
+        <div class="metric-grid">
+
+            <div class="metric-card">
+
+                <span>
+                    Prediction
+                </span>
+
+                <strong>
+                    {{ result.prediction }}
+                </strong>
+
+            </div>
+
+
+            <div class="metric-card">
+
+                <span>
+                    Fraud probability
+                </span>
+
+                <strong>
+                    {{ result.fraud_score|floatformat:1 }}%
+                </strong>
+
+            </div>
+
+
+            <div class="metric-card">
+
+                <span>
+                    Scan
+                </span>
+
+                <strong>
+                    #{{ result.id }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="safety-note">
+
+            <i class="bi bi-info-circle"></i>
+
+            <div>
+
+                <strong>
+                    View full result
+                </strong>
+
+                <span>
+
+                    <a
+                        href="{% url 'ocr_result' result.id %}"
+                        class="scanner-help-link"
+                    >
+                        Open the detailed OCR analysis <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

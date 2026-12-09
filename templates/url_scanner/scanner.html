@@ -1,0 +1,190 @@
+{% extends 'base.html' %}
+
+{% block title %}
+URL Scanner | AI FraudGuard
+{% endblock %}
+
+{% block content %}
+
+<div class="content-wrap">
+
+    <div class="mb-3">
+    <button
+        type="button"
+        class="back-dashboard" data-back-url="{% url 'user_dashboard' %}"
+        {% comment %} onclick="goBackOneStep(event);" {% endcomment %}
+    >
+        <i class="bi bi-arrow-left"></i>
+        Back
+    </button>
+</div>
+
+
+    <div class="page-head">
+
+        <div>
+
+            <span class="eyebrow">
+                LINK SECURITY
+            </span>
+
+            <h1>
+                Scan an application URL.
+            </h1>
+
+            <p>
+                Check a recruiter or application link for common
+                phishing and suspicious-domain signals.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="two-col-result">
+
+        <section class="surface">
+
+            <div class="section-title">
+
+                <span class="step">
+                    01
+                </span>
+
+                <div>
+
+                    <h2>
+                        Enter the URL
+                    </h2>
+
+                    <p>
+                        Use the complete http:// or https:// address.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                {% for field in form %}
+
+                    <div class="field-block mb-3">
+
+                        <label>
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% for e in field.errors %}
+
+                            <small class="field-error">
+                                {{ e }}
+                            </small>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+
+                <button
+                    class="primary-btn w-100"
+                    type="submit"
+                >
+
+                    <i class="bi bi-globe2"></i>
+
+                    Scan URL
+
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <section class="surface">
+
+            <div class="surface-head">
+
+                <span class="eyebrow">
+                    WHAT WE CHECK
+                </span>
+
+                <h2>
+                    Security signals
+                </h2>
+
+            </div>
+
+
+            <div class="signal green">
+
+                <i class="bi bi-lock"></i>
+
+                <div>
+
+                    <strong>
+                        HTTPS
+                    </strong>
+
+                    <p>
+                        Encrypted connection indicators.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="signal green">
+
+                <i class="bi bi-link-45deg"></i>
+
+                <div>
+
+                    <strong>
+                        Domain structure
+                    </strong>
+
+                    <p>
+                        Suspicious keywords, shorteners and IP-based URLs.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="signal green">
+
+                <i class="bi bi-exclamation-diamond"></i>
+
+                <div>
+
+                    <strong>
+                        Recruitment risk
+                    </strong>
+
+                    <p>
+                        Patterns commonly associated with scam applications.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}

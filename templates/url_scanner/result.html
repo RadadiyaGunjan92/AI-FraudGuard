@@ -1,0 +1,457 @@
+{% extends 'base.html' %}
+
+{% block title %}
+URL Scan Result | AI FraudGuard
+{% endblock %}
+
+{% block content %}
+
+<div class="content-wrap">
+
+    <!-- BACK TO HISTORY -->
+    <div class="mb-3">
+    <button
+        type="button"
+        class="back-dashboard" data-back-url="{% url 'scan_url' %}"
+        {% comment %} onclick="goBackOneStep(event);" {% endcomment %}
+    >
+        <i class="bi bi-arrow-left"></i>
+        Back
+    </button>
+</div>
+
+
+    <!-- PAGE HEADER -->
+    <div class="page-head">
+
+        <div>
+
+            <span class="eyebrow">
+                URL ANALYSIS COMPLETE
+            </span>
+
+            <h1>
+                URL Security Result
+            </h1>
+
+            <p>
+                Security analysis for submitted opportunity URL
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- RESULT HERO -->
+    <section
+        class="result-hero
+        {% if scan.result == 'DANGEROUS' or scan.result == 'FAKE' or scan.result == 'FRAUD' or scan.result == 'FRAUDULENT' or scan.result == 'HIGH RISK' %}
+            danger
+        {% elif scan.result == 'SUSPICIOUS' or scan.result == 'WARNING' or scan.result == 'REVIEW' %}
+            warning
+        {% else %}
+            safe
+        {% endif %}"
+    >
+
+        <div class="result-icon">
+
+            {% if scan.result == 'DANGEROUS' or scan.result == 'FAKE' or scan.result == 'FRAUD' or scan.result == 'FRAUDULENT' or scan.result == 'HIGH RISK' %}
+
+                <i class="bi bi-exclamation-triangle"></i>
+
+            {% elif scan.result == 'SUSPICIOUS' or scan.result == 'WARNING' or scan.result == 'REVIEW' %}
+
+                <i class="bi bi-shield-exclamation"></i>
+
+            {% else %}
+
+                <i class="bi bi-shield-check"></i>
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="result-copy">
+
+            <span class="result-label">
+                AI assessment
+            </span>
+
+
+            <h2>
+
+                {% if scan.result == 'DANGEROUS' or scan.result == 'FAKE' or scan.result == 'FRAUD' or scan.result == 'FRAUDULENT' or scan.result == 'HIGH RISK' %}
+
+                    Fake
+
+                {% elif scan.result == 'SUSPICIOUS' or scan.result == 'WARNING' or scan.result == 'REVIEW' %}
+
+                    Suspicious
+
+                {% else %}
+
+                    Genuine
+
+                {% endif %}
+
+            </h2>
+
+
+            <p>
+
+                {% if scan.result == 'DANGEROUS' or scan.result == 'FAKE' or scan.result == 'FRAUD' or scan.result == 'FRAUDULENT' or scan.result == 'HIGH RISK' %}
+
+                    This URL appears to be associated with a potentially fake or fraudulent opportunity.
+
+                {% elif scan.result == 'SUSPICIOUS' or scan.result == 'WARNING' or scan.result == 'REVIEW' %}
+
+                    This URL contains suspicious indicators and requires additional verification.
+
+                {% else %}
+
+                    This URL appears to be genuine based on the available security analysis.
+
+                {% endif %}
+
+            </p>
+
+        </div>
+
+
+        <div
+            class="score-ring"
+            style="--score: {{ scan.risk_score }}"
+        >
+
+            <div>
+
+                <strong>
+                    {{ scan.risk_score|floatformat:1 }}%
+                </strong>
+
+                <small>
+                    fraud probability
+                </small>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- METRICS -->
+    <div class="metric-grid">
+
+        <div class="metric-card">
+
+            <span>
+                Risk level
+            </span>
+
+            <strong>
+
+                {% if scan.risk_score >= 70 %}
+                    HIGH
+                {% elif scan.risk_score >= 30 %}
+                    MEDIUM
+                {% else %}
+                    LOW
+                {% endif %}
+
+            </strong>
+
+            <small>
+                Based on URL risk score
+            </small>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <span>
+                Risk score
+            </span>
+
+            <strong>
+                {{ scan.risk_score|floatformat:1 }}%
+            </strong>
+
+            <small>
+                Estimated URL fraud probability
+            </small>
+
+        </div>
+
+
+        <div class="metric-card">
+
+            <span>
+                Assessment type
+            </span>
+
+            <strong>
+                URL Scanner
+            </strong>
+
+            <small>
+                URL security and fraud indicator analysis
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <!-- TWO COLUMN RESULT -->
+    <div class="two-col-result">
+
+
+        <!-- EXPLAINABILITY -->
+        <section class="surface">
+
+            <div class="surface-head">
+
+                <div>
+
+                    <span class="eyebrow">
+                        EXPLAINABILITY
+                    </span>
+
+                    <h2>
+                        Why this result?
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- RED FLAGS -->
+            {% for f in red_flags %}
+
+                <div class="signal red">
+
+                    <i class="bi bi-flag-fill"></i>
+
+                    <div>
+
+                        <strong>
+                            Risk signal
+                        </strong>
+
+                        <p>
+                            {{ f }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty-signal">
+
+                    <i class="bi bi-check-circle"></i>
+
+                    No major URL red flags were found.
+
+                </div>
+
+            {% endfor %}
+
+
+            <!-- GREEN FLAGS -->
+            {% for f in green_flags %}
+
+                <div class="signal green">
+
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    <div>
+
+                        <strong>
+                            Positive signal
+                        </strong>
+
+                        <p>
+                            {{ f }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="empty-signal">
+
+                    No additional positive signals.
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+
+        <!-- URL SNAPSHOT -->
+        <section class="surface">
+
+            <div class="surface-head">
+
+                <div>
+
+                    <span class="eyebrow">
+                        URL DETAILS
+                    </span>
+
+                    <h2>
+                        URL snapshot
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <dl class="detail-list">
+
+                <div>
+
+                    <dt>
+                        URL
+                    </dt>
+
+                    <dd class="break">
+                        {{ scan.url }}
+                    </dd>
+
+                </div>
+
+
+                <div>
+
+                    <dt>
+                        Result
+                    </dt>
+
+                    <dd>
+
+                        {% if scan.result == 'DANGEROUS' or scan.result == 'FAKE' or scan.result == 'FRAUD' or scan.result == 'FRAUDULENT' or scan.result == 'HIGH RISK' %}
+
+                            <span class="badge bg-danger">
+                                <i class="bi bi-shield-exclamation"></i> FAKE
+                            </span>
+
+                        {% elif scan.result == 'SUSPICIOUS' or scan.result == 'WARNING' or scan.result == 'REVIEW' %}
+
+                            <span class="badge bg-warning text-dark">
+                                <i class="bi bi-exclamation-triangle"></i> SUSPICIOUS
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-success">
+                                <i class="bi bi-check-circle-fill"></i> GENUINE
+                            </span>
+
+                        {% endif %}
+
+                    </dd>
+
+                </div>
+
+
+                <div>
+
+                    <dt>
+                        Risk score
+                    </dt>
+
+                    <dd>
+                        {{ scan.risk_score|floatformat:2 }}%
+                    </dd>
+
+                </div>
+
+
+                <div>
+
+                    <dt>
+                        Scan date
+                    </dt>
+
+                    <dd>
+                        {{ scan.created_at|date:'d M Y, H:i' }}
+                    </dd>
+
+                </div>
+
+
+                <div>
+
+                    <dt>
+                        Risk level
+                    </dt>
+
+                    <dd>
+
+                        {% if scan.risk_score >= 70 %}
+
+                            <span class="badge bg-danger">
+                                HIGH
+                            </span>
+
+                        {% elif scan.risk_score >= 30 %}
+
+                            <span class="badge bg-warning text-dark">
+                                MEDIUM
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-success">
+                                LOW
+                            </span>
+
+                        {% endif %}
+
+                    </dd>
+
+                </div>
+
+            </dl>
+
+        </section>
+
+    </div>
+
+
+    <!-- SAFETY NOTE -->
+    <div class="safety-note">
+
+        <i class="bi bi-shield-lock"></i>
+
+        <div>
+
+            <strong>
+                Verify before you apply.
+            </strong>
+
+            <span>
+                Never share OTPs, passwords, banking details or
+                pay money to access a job or internship.
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

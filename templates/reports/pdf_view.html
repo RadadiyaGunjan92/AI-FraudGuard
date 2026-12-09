@@ -1,0 +1,65 @@
+{% comment %} {% extends 'base.html' %}
+
+{% block title %}PDF Report | AI FraudGuard{% endblock %}
+
+{% block content %}
+<div class="content-wrap">
+    <div class="mb-3">
+        <button type="button" class="back-dashboard" data-back-url="{% url 'report_records' report.report_type %}">
+            <i class="bi bi-arrow-left"></i> Back
+        </button>
+    </div>
+
+    <div class="page-head">
+        <div>
+            <span class="eyebrow">PDF REPORT</span>
+            <h1>{{ report.file_name }}</h1>
+            <p>Generated on {{ report.created_at|date:"d M Y, H:i" }}.</p>
+        </div>
+        <a href="{% url 'download_report' report.id %}" class="primary-action">
+            <i class="bi bi-download"></i> Download PDF
+        </a>
+    </div>
+
+    <section class="cardx mt-4">
+        <div class="pdf-frame-wrap">
+            <iframe src="{% url 'raw_report_pdf' report.id %}" title="PDF Report" class="pdf-frame"></iframe>
+        </div>
+    </section>
+</div>
+{% endblock %} {% endcomment %}
+
+
+
+
+
+{% extends 'base.html' %}
+
+{% block title %}PDF Report | AI FraudGuard{% endblock %}
+
+{% block content %}
+<div class="content-wrap">
+    <div class="mb-3">
+        <button type="button" class="back-dashboard" data-back-url="{% url 'report_records' report.report_type %}">
+            <i class="bi bi-arrow-left"></i> Back
+        </button>
+    </div>
+
+    <div class="page-head">
+        <div>
+            <span class="eyebrow">PDF REPORT</span>
+            <h1>{{ report.file_name }}</h1>
+            <p>Generated on {{ report.created_at|date:"d M Y, H:i" }}.</p>
+        </div>
+        <a href="{% url 'download_report' report.id %}" class="primary-action" data-file-download>
+            <i class="bi bi-download"></i> Download PDF
+        </a>
+    </div>
+
+    <section class="cardx mt-4">
+        <div class="pdf-frame-wrap">
+            <iframe src="{% url 'raw_report_pdf' report.id %}" title="PDF Report" class="pdf-frame"></iframe>
+        </div>
+    </section>
+</div>
+{% endblock %}

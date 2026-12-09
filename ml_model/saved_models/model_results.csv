@@ -1,0 +1,2 @@
+Model,Accuracy,Precision,Recall,F1 Score,ROC AUC,Brier Score
+Calibrated Linear SVM,99.33,97.45,88.44,92.73,99.23,0.0058

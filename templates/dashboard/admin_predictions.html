@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block title %}
+All Predictions
+{% endblock %}
+
+{% block content %}
+
+<div class="container-narrow">
+
+    <div class="mb-3">
+    <button
+        type="button"
+        class="back-dashboard" data-back-url="{% url 'admin_dashboard' %}"
+        {% comment %} onclick="goBackOneStep(event);" {% endcomment %}
+    >
+        <i class="bi bi-arrow-left"></i>
+        Back
+    </button>
+</div>
+
+
+    <div class="page-head">
+
+        <div>
+
+            <span class="eyebrow">
+                ADMIN RECORDS
+            </span>
+
+            <h1>
+                All Predictions
+            </h1>
+
+            <p>
+                Manage all job prediction records.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="table-card">
+
+        <div class="table-wrap">
+
+            <table class="table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Job</th>
+                        <th>User</th>
+                        <th>Result</th>
+                        <th>Score</th>
+                        <th>Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for p in predictions %}
+
+                    <tr>
+
+                        <td>
+                            <strong>
+                                {{ p.job.title }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            {{ p.job.created_by.username }}
+                        </td>
+
+                        <td>
+                            {{ p.prediction }}
+                        </td>
+
+                        <td>
+                            {{ p.fraud_score|floatformat:1 }}%
+                        </td>
+
+                        <td>
+
+                            <form
+                                method="post"
+                                action="{% url 'delete_prediction' p.id %}"
+                            >
+
+                                {% csrf_token %}
+
+                                <button
+                                    class="danger-action"
+                                    type="submit"
+                                >
+                                    <i class="bi bi-trash"></i>
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+
+                        <td
+                            colspan="5"
+                            class="text-center text-muted py-5"
+                        >
+                            No predictions found.
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

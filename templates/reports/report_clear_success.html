@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}History Cleared | AI FraudGuard{% endblock %}
+
+{% block content %}
+<div class="content-wrap">
+    <section class="cardx text-center mt-5">
+        <div class="empty-signal justify-content-center">
+            <i class="bi bi-check-circle"></i>
+            <div>
+                <strong>All {{ report_type }} report history has been cleared.</strong>
+                <p class="mb-3">The report files and their history records were removed.</p>
+                <a href="{% url 'report_records' report_type %}" class="primary-action">
+                    <i class="bi bi-arrow-left"></i> Back to {{ report_type }} Records
+                </a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

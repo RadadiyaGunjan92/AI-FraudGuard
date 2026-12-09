@@ -1,0 +1,249 @@
+<!-- =====================================================
+templates/accounts/emails/registration_success.html
+NEW FILE
+===================================================== -->
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>
+        Welcome to AI FraudGuard
+    </title>
+
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/ai-fraudguard-enhancements.css' %}">
+</head>
+
+
+<body
+    style="
+        margin:0;
+        padding:0;
+        background:#f5f7fb;
+        font-family:Arial,Helvetica,sans-serif;
+        color:#172033;
+    "
+>
+
+<table
+    width="100%"
+    cellpadding="0"
+    cellspacing="0"
+    style="padding:40px 15px;"
+>
+
+<tr>
+
+<td align="center">
+
+
+<table
+    width="600"
+    cellpadding="0"
+    cellspacing="0"
+    style="
+        max-width:600px;
+        background:#ffffff;
+        border-radius:18px;
+        overflow:hidden;
+        box-shadow:0 10px 30px rgba(15,23,42,.08);
+    "
+>
+
+
+<tr>
+
+<td
+    style="
+        padding:28px;
+        background:linear-gradient(110deg,#27245f,#5146d8,#7c3aed);
+        color:#ffffff;
+    "
+>
+
+<table width="100%">
+
+<tr>
+
+<td>
+
+<div
+    style="
+        width:48px;
+        height:48px;
+        line-height:48px;
+        text-align:center;
+        border-radius:14px;
+        background:rgba(255,255,255,.15);
+        font-size:25px;
+    "
+>
+    🛡
+</div>
+
+</td>
+
+
+<td
+    style="
+        padding-left:12px;
+    "
+>
+
+<div
+    style="
+        font-size:20px;
+        font-weight:700;
+    "
+>
+    {{ project_name }}
+</div>
+
+<div
+    style="
+        margin-top:4px;
+        font-size:12px;
+        opacity:.85;
+    "
+>
+    Career Safety Platform
+</div>
+
+</td>
+
+</tr>
+
+</table>
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td style="padding:38px 32px;">
+
+<div
+    style="
+        font-size:11px;
+        font-weight:700;
+        letter-spacing:1.5px;
+        color:#635bff;
+    "
+>
+    ACCOUNT CREATED
+</div>
+
+
+<h1
+    style="
+        margin:10px 0;
+        font-size:28px;
+        color:#172033;
+    "
+>
+    Welcome, {{ user.first_name|default:user.username }}!
+</h1>
+
+
+<p
+    style="
+        color:#64748b;
+        line-height:1.7;
+        font-size:15px;
+    "
+>
+    Your account has been successfully created on
+    {{ project_name }}.
+</p>
+
+
+<div
+    style="
+        margin:25px 0;
+        padding:18px;
+        background:#f7f8ff;
+        border:1px solid #e7eaf2;
+        border-radius:12px;
+    "
+>
+
+<strong>
+    Your account is ready.
+</strong>
+
+<p
+    style="
+        margin:8px 0 0;
+        color:#64748b;
+        font-size:14px;
+    "
+>
+    You can now sign in and use AI-powered career safety
+    analysis for job and internship opportunities.
+</p>
+
+</div>
+
+
+<p
+    style="
+        color:#64748b;
+        line-height:1.6;
+        font-size:14px;
+    "
+>
+    Thank you for joining us.
+</p>
+
+
+<p
+    style="
+        margin-top:28px;
+        font-weight:700;
+        color:#172033;
+    "
+>
+    {{ project_name }}
+</p>
+
+</td>
+
+</tr>
+
+
+<tr>
+
+<td
+    style="
+        padding:20px 32px;
+        background:#fafbff;
+        border-top:1px solid #e7eaf2;
+        color:#94a3b8;
+        font-size:11px;
+    "
+>
+
+This is an automated email. Please do not reply.
+
+</td>
+
+</tr>
+
+</table>
+
+</td>
+
+</tr>
+
+</table>
+
+</body>
+
+</html>

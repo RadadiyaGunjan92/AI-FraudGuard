@@ -1,0 +1,238 @@
+ {% extends 'base.html' %}
+{% comment %} 
+{% block title %}{{ report_type }} Report Records | AI FraudGuard{% endblock %}
+
+{% block content %}
+<div class="content-wrap">
+
+    <div class="mb-3">
+        <button type="button" class="back-dashboard" data-back-url="{% url 'report_history' %}">
+            <i class="bi bi-arrow-left"></i> Back
+        </button>
+    </div>
+
+    <div class="page-head">
+        <div>
+            <span class="eyebrow">REPORT HISTORY</span>
+            <h1>All {{ report_type }} Records</h1>
+            <p>Complete {{ report_type }} report history with date filtering and record management.</p>
+        </div>
+        <a href="{% url 'clear_report_history' %}?type={{ report_type }}" class="clear-history-action">
+            <i class="bi bi-trash3"></i> Clear History
+        </a>
+    </div>
+
+    <section class="cardx mt-4">
+        <div class="card-heading">
+            <div>
+                <h2><i class="bi bi-funnel"></i> Apply Filter </h2><br>
+                {% comment %} <p>Filter generated reports from one date to another.</p> {% endcomment %}
+            {% comment %} </div>
+        </div>
+        <form method="get" class="row g-3">
+            <div class="col-md-5">
+                <label class="form-label fw-semibold">From</label>
+                <input type="date" name="from_date" value="{{ from_date }}" class="form-control">
+            </div>
+            <div class="col-md-5">
+                <label class="form-label fw-semibold">To</label>
+                <input type="date" name="to_date" value="{{ to_date }}" class="form-control">
+            </div>
+            <div class="col-md-2 d-flex align-items-end gap-2">
+
+    <button
+        type="submit"
+        class="primary-action"
+    >
+        <i class="bi bi-search"></i>
+        Apply
+    </button>
+
+    <a
+        href="{% url 'report_history' %}"
+        class="ghost-btn"
+    >
+        <i class="bi bi-x-circle"></i>
+        Clear
+    </a>
+
+</div>
+        </form>
+    </section>
+
+    <section class="cardx mt-4">
+        <div class="history-card-header">
+            <div>
+                <h2>{{ report_type }} Report History</h2>
+                <p>{{ total_reports }} matching record{{ total_reports|pluralize }}</p>
+            </div>
+        </div>
+
+        {% if reports %}
+        <div class="history-list mt-3">
+            {% for report in reports %}
+            <div class="history-card history-card-inner">
+                <div class="history-icon">
+                    {% if report_type == "PDF" %}
+                    <i class="bi bi-file-earmark-pdf"></i>
+                    {% else %}
+                    <i class="bi bi-file-earmark-spreadsheet"></i>
+                    {% endif %}
+                </div>
+                <div class="history-info">
+                    <h3>{{ report.file_name }}</h3>
+                    <p>{{ report_type }} Report</p>
+                    <small>Generated on {{ report.created_at|date:"d M Y, H:i" }}</small>
+                </div>
+                <div class="history-actions">
+                    <a href="{% url 'view_report' report.id %}" class="view-all">
+                        <i class="bi bi-eye"></i> View
+                    </a>
+                    <a href="{% url 'download_report' report.id %}" class="view-all">
+                        <i class="bi bi-download"></i> Download
+                    </a> {% endcomment %}
+                    {% comment %} <form method="post" action="{% url 'delete_report' report.id %}" onsubmit="return confirm('Delete this report record?');">
+                        {% csrf_token %}
+                        <button type="submit" class="danger-action">
+                            <i class="bi bi-trash"></i> Delete
+                        </button>
+                    </form> {% endcomment %}
+                {% comment %} </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-signal mt-3">
+            <i class="bi bi-inbox"></i>
+            <div>
+                <strong>No {{ report_type }} reports found</strong>
+                <p>There are no reports matching the selected date range.</p>
+            </div>
+        </div>
+        {% endif %}
+    </section>
+
+</div>
+{% endblock %} {% endcomment %}
+
+
+
+
+
+
+{% comment %} {% extends 'base.html' %} {% endcomment %}
+
+{% block title %}{{ report_type }} Report Records | AI FraudGuard{% endblock %}
+
+{% block content %}
+<div class="content-wrap">
+
+    <div class="mb-3">
+        <button type="button" class="back-dashboard" data-back-url="{% url 'report_history' %}">
+            <i class="bi bi-arrow-left"></i> Back
+        </button>
+    </div>
+
+    <div class="page-head">
+        <div>
+            <span class="eyebrow">REPORT HISTORY</span>
+            <h1>All {{ report_type }} Records</h1>
+            <p>Complete {{ report_type }} report history with date filtering and record management.</p>
+        </div>
+        <a href="{% url 'clear_report_history' %}?type={{ report_type }}" class="clear-history-action">
+            <i class="bi bi-trash3"></i> Clear History
+        </a>
+    </div>
+
+    <section class="cardx mt-4">
+        <div class="card-heading">
+            <div>
+                <h2><i class="bi bi-funnel"></i> Apply Filter </h2><br>
+                {% comment %} <p>Filter generated reports from one date to another.</p> {% endcomment %}
+            </div>
+        </div>
+        <form method="get" class="row g-3">
+            <div class="col-md-5">
+                <label class="form-label fw-semibold">From</label>
+                <input type="date" name="from_date" value="{{ from_date }}" class="form-control">
+            </div>
+            <div class="col-md-5">
+                <label class="form-label fw-semibold">To</label>
+                <input type="date" name="to_date" value="{{ to_date }}" class="form-control">
+            </div>
+            <div class="col-md-2 d-flex align-items-end gap-2">
+
+    <button
+        type="submit"
+        class="primary-action"
+    >
+        <i class="bi bi-search"></i>
+        Apply
+    </button>
+
+    <a
+        href="{% url 'report_history' %}"
+        class="ghost-btn"
+    >
+        <i class="bi bi-x-circle"></i>
+        Clear
+    </a>
+
+</div>
+        </form>
+    </section>
+
+    <section class="cardx mt-4">
+        <div class="history-card-header">
+            <div>
+                <h2>{{ report_type }} Report History</h2>
+                <p>{{ total_reports }} matching record{{ total_reports|pluralize }}</p>
+            </div>
+        </div>
+
+        {% if reports %}
+        <div class="history-list mt-3">
+            {% for report in reports %}
+            <div class="history-card history-card-inner">
+                <div class="history-icon">
+                    {% if report_type == "PDF" %}
+                    <i class="bi bi-file-earmark-pdf"></i>
+                    {% else %}
+                    <i class="bi bi-file-earmark-spreadsheet"></i>
+                    {% endif %}
+                </div>
+                <div class="history-info">
+                    <h3>{{ report.file_name }}</h3>
+                    <p>{{ report_type }} Report</p>
+                    <small>Generated on {{ report.created_at|date:"d M Y, H:i" }}</small>
+                </div>
+                <div class="history-actions">
+                    <a href="{% url 'view_report' report.id %}" class="view-all">
+                        <i class="bi bi-eye"></i> View
+                    </a>
+                    <a href="{% url 'download_report' report.id %}" class="view-all" data-file-download>
+                        <i class="bi bi-download"></i> Download
+                    </a>
+                    {% comment %} <form method="post" action="{% url 'delete_report' report.id %}" onsubmit="return confirm('Delete this report record?');">
+                        {% csrf_token %}
+                        <button type="submit" class="danger-action">
+                            <i class="bi bi-trash"></i> Delete
+                        </button>
+                    </form> {% endcomment %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-signal mt-3">
+            <i class="bi bi-inbox"></i>
+            <div>
+                <strong>No {{ report_type }} reports found</strong>
+                <p>There are no reports matching the selected date range.</p>
+            </div>
+        </div>
+        {% endif %}
+    </section>
+
+</div>
+{% endblock %}

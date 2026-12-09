@@ -1,0 +1,306 @@
+{% comment %} <header class="topbar">
+  <button
+    type="button"
+    class="menu-btn"
+    
+    aria-label="Open navigation"
+  >
+    <i class="bi bi-list"></i>
+  </button>
+  <a class="top-brand" href="{% url 'user_dashboard' %}">
+    <span class="logo-mark"><i class="bi bi-shield-check"></i></span>
+    <span><strong>FraudGuard</strong><small>Career Safety AI</small></span>
+  </a>
+  <div class="top-actions">
+    <span class="status-dot"><i></i> AI engine ready</span>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode" title="Switch to dark mode">
+      <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+    </button>
+    <div class="top-user" title="{{ request.user.get_full_name|default:request.user.username }}">{{ request.user.username|first|upper }}</div>
+  </div>
+</header>
+<div id="overlay" class="overlay" ></div>
+<aside id="sidebar" class="sidebar">
+  <div class="side-head">
+    <a class="side-brand" href="{% url 'user_dashboard' %}"
+      ><span class="logo-mark"><i class="bi bi-shield-check"></i></span
+      ><span
+        ><strong>AI FraudGuard</strong
+        ><small>Job & Internship Security</small></span
+      ></a
+    >
+    <button type="button" class="side-close" aria-label="Close navigation">
+      <i class="bi bi-x-lg"></i>
+    </button>
+  </div>
+  <nav class="side-nav">
+    <span class="nav-section">Workspace</span>
+    <a class="nav-link" href="{% url 'user_dashboard' %}"
+      ><i class="bi bi-grid-1x2"></i> Dashboard</a
+    >
+    <a class="nav-link" href="{% url 'analyze_job' %}"
+      ><i class="bi bi-search"></i> Analyze opportunity <b>AI</b></a
+    >
+    <a class="nav-link" href="{% url 'scan_url' %}"
+      ><i class="bi bi-globe2"></i> URL scanner</a
+    >
+    <a class="nav-link" href="{% url 'ocr_scanner' %}"
+      ><i class="bi bi-file-earmark-text"></i> OCR document</a
+    >
+    <span class="nav-section">Insights</span>
+    <a class="nav-link" href="{% url 'analysis_history' %}"
+      ><i class="bi bi-clock-history"></i> Prediction history</a
+    >
+    <a class="nav-link" href="{% url 'reports_dashboard' %}"
+      ><i class="bi bi-bar-chart-line"></i> Reports & analytics</a
+    >
+    <a class="nav-link" href="{% url 'report_history' %}"
+      ><i class="bi bi-file-bar-graph"></i> Report history</a
+    >
+    <span class="nav-section">Account</span>
+    <a class="nav-link" href="{% url 'profile' %}"
+      ><i class="bi bi-person-circle"></i> My profile</a
+    >
+    {% if request.user.is_staff %}
+    <span class="nav-section">Administration</span>
+    <a class="nav-link" href="{% url 'admin_dashboard' %}"
+      ><i class="bi bi-shield-lock"></i> Admin dashboard</a
+    >
+    <a class="nav-link" href="{% url 'admin:index' %}"
+      ><i class="bi bi-gear"></i> Django admin</a
+    >
+    {% endif %}
+  </nav>
+  <div class="side-bottom">
+    <div class="profile-mini">
+      <div class="avatar">{{ request.user.username|first|upper }}</div>
+      <div>
+        <strong
+          >{{ request.user.first_name|default:request.user.username }}</strong
+        ><small
+          >{% if request.user.is_staff %}Administrator{% else %}Registered
+          user{% endif %}</small
+        >
+      </div>
+    </div>
+    <form method="post" action="{% url 'logout' %}">
+      {% csrf_token %}<button type="submit" class="logout-btn" title="Sign out" aria-label="Sign out">
+        <i class="bi bi-box-arrow-right"></i>
+      </button>
+    </form>
+  </div>
+</aside> {% endcomment %}
+
+
+
+
+
+
+
+<!-- templates/includes/sidebar.html -->
+
+<header class="topbar">
+    <button type="button"
+            class="menu-btn"
+            id="menuToggle"
+            aria-label="Open navigation"
+            aria-controls="sidebar"
+            aria-expanded="false">
+        <i class="bi bi-list"></i>
+    </button>
+
+    <a class="top-brand" href="{% url 'user_dashboard' %}">
+        <span class="logo-mark">
+            <i class="bi bi-shield-check"></i>
+        </span>
+        <span>
+            <strong>AI FraudGuard</strong>
+            <small>Career Safety AI</small>
+        </span>
+    </a>
+
+    <div class="top-actions">
+        <span class="status-dot">
+            <i></i> AI engine ready
+        </span>
+
+        {% comment %} <button type="button"
+                class="theme-toggle"
+                id="themeToggle"
+                aria-label="Switch to dark mode"
+                title="Toggle dark/light mode">
+            <i class="bi bi-moon-stars-fill"></i>
+        </button> {% endcomment %}
+
+        <div class="top-user">
+            {{ request.user.username|first|upper }}
+        </div>
+    </div>
+</header>
+
+
+<div id="overlay"
+     class="overlay"
+     aria-hidden="true">
+</div>
+
+
+<aside id="sidebar"
+       class="sidebar"
+       aria-label="Main navigation">
+
+    <div class="side-head">
+
+        <a class="side-brand"
+           href="{% url 'user_dashboard' %}">
+
+            <span class="logo-mark">
+                <i class="bi bi-shield-check"></i>
+            </span>
+
+            <span>
+                <strong>AI FraudGuard</strong>
+                <small>Job & Internship Security</small>
+            </span>
+
+        </a>
+
+        <button type="button"
+                class="side-close"
+                id="sidebarClose"
+                aria-label="Close navigation">
+
+            <i class="bi bi-x-lg"></i>
+
+        </button>
+
+    </div>
+
+
+    <nav class="side-nav">
+
+        <span class="nav-section">Workspace</span>
+
+        <a class="nav-link"
+           href="{% url 'user_dashboard' %}">
+            <i class="bi bi-grid-1x2"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a class="nav-link"
+           href="{% url 'analyze_job' %}">
+            <i class="bi bi-search"></i>
+            <span>Analyze opportunity</span>
+            <b>AI</b>
+        </a>
+
+        <a class="nav-link"
+           href="{% url 'scan_url' %}">
+            <i class="bi bi-globe2"></i>
+            <span>URL scanner</span>
+        </a>
+
+        <a class="nav-link"
+           href="{% url 'ocr_scanner' %}">
+            <i class="bi bi-file-earmark-text"></i>
+            <span>OCR document</span>
+        </a>
+
+
+        <span class="nav-section">Insights</span>
+
+        <a class="nav-link"
+           href="{% url 'analysis_history' %}">
+            <i class="bi bi-clock-history"></i>
+            <span>Prediction history</span>
+        </a>
+
+        <a class="nav-link"
+           href="{% url 'reports_dashboard' %}">
+            <i class="bi bi-bar-chart-line"></i>
+            <span>Reports & analytics</span>
+        </a>
+
+        <a class="nav-link"
+           href="{% url 'report_history' %}">
+            <i class="bi bi-file-bar-graph"></i>
+            <span>Report history</span>
+        </a>
+
+
+        <span class="nav-section">Account</span>
+
+        <a class="nav-link"
+           href="{% url 'profile' %}">
+            <i class="bi bi-person-circle"></i>
+            <span>My profile</span>
+        </a>
+
+
+        {% if request.user.is_staff %}
+
+            <span class="nav-section">
+                Administration
+            </span>
+
+            <a class="nav-link"
+               href="{% url 'admin_dashboard' %}">
+                <i class="bi bi-shield-lock"></i>
+                <span>Admin dashboard</span>
+            </a>
+
+            <a class="nav-link"
+               href="{% url 'admin:index' %}">
+                <i class="bi bi-gear"></i>
+                <span>Django admin</span>
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+
+    <div class="side-bottom">
+
+        <div class="profile-mini">
+
+            <div class="avatar">
+                {{ request.user.username|first|upper }}
+            </div>
+
+            <div>
+                <strong>
+                    {{ request.user.first_name|default:request.user.username }}
+                </strong>
+
+                <small>
+                    {% if request.user.is_staff %}
+                        Administrator
+                    {% else %}
+                        Registered user
+                    {% endif %}
+                </small>
+            </div>
+
+        </div>
+
+
+        <form method="post"
+              action="{% url 'logout' %}">
+
+            {% csrf_token %}
+
+            <button type="submit"
+                    class="logout-btn"
+                    title="Sign out"
+                    aria-label="Sign out">
+
+                <i class="bi bi-box-arrow-right"></i>
+
+            </button>
+
+        </form>
+
+    </div>
+
+</aside>

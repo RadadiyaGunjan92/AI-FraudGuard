@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign in | AI FraudGuard{% endblock %}
+
+{% block public_actions %}
+<a class="ghost-btn" href="{% url 'register' %}"><i class="bi bi-person-plus"></i> Create account</a>
+{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+  <div class="auth-card">
+    <span class="eyebrow">WELCOME BACK</span>
+    <h1>Protect your next career move.</h1>
+    <p>Sign in to analyze job and internship opportunities with AI.</p>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert {% if message.tags == 'error' %}alert-danger{% elif message.tags == 'success' %}alert-success{% else %}alert-info{% endif %}" role="alert">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="post" action="{% url 'login' %}" autocomplete="on">
+      {% csrf_token %}
+      <div class="field-block">
+        <label for="usernameInput">Username</label>
+        <input class="form-control" id="usernameInput" name="username" value="{{ entered_username|default:'' }}" autocomplete="username" placeholder="Enter your username" required autofocus>
+      </div>
+      <div class="field-block">
+        <label for="passwordInput">Password</label>
+        <div style="position:relative;">
+          <input class="form-control" id="passwordInput" type="password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+          <button type="button" id="togglePassword" style="position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#6b7c93;cursor:pointer;" aria-label="Show password"><i class="bi bi-eye"></i></button>
+        </div>
+      </div>
+      <div class="auth-foot" style="display:flex;justify-content:flex-end;margin-top:-4px;margin-bottom:18px;">
+        <a href="{% url 'forgot_password' %}">Forgot password?</a>
+      </div>
+      <button class="primary-btn w-100" type="submit"><i class="bi bi-box-arrow-in-right"></i> Sign In</button>
+    </form>
+
+    <div class="auth-foot">New to FraudGuard? <a href="{% url 'register' %}">Create an account</a></div>
+  </div>
+  <div class="auth-trust">
+    <span><i class="bi bi-cpu"></i> AI risk analysis</span>
+    <span><i class="bi bi-shield-check"></i> Password-protected account</span>
+    <span><i class="bi bi-graph-up"></i> Explainable results</span>
+  </div>
+</div>
+<script>
+(function () {
+  const input = document.getElementById('passwordInput');
+  const toggle = document.getElementById('togglePassword');
+  if (input && toggle) {
+    toggle.addEventListener('click', function () {
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      toggle.innerHTML = show ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
+      toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    });
+  }
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}AI FraudGuard | Career Safety AI{% endblock %}
+
+{% block public_actions %}
+    <a class="ghost-btn" href="{% url 'login' %}"><i class="bi bi-box-arrow-in-right"></i> Sign in</a>
+    <a class="primary-btn" href="{% url 'register' %}"><i class="bi bi-person-plus"></i> Get started</a>
+{% endblock %}
+
+{% block content %}
+<div class="landing-page">
+
+    <section class="landing-hero">
+        <div>
+            <span class="landing-kicker">
+                <i class="bi bi-stars"></i> AI-powered career safety
+            </span>
+
+            <h1>
+                Check before you
+                <span>apply.</span>
+            </h1>
+
+            <p>
+                AI FraudGuard helps you examine job and internship opportunities,
+                application URLs and documents for suspicious signals before you
+                share personal information or make a payment.
+            </p>
+
+            <div class="landing-actions">
+                <a class="primary-btn" href="{% url 'register' %}">
+                    <i class="bi bi-shield-check"></i> Start a safety check
+                </a>
+                <a class="ghost-btn" href="{% url 'login' %}">
+                    I already have an account <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="landing-trust">
+                <span><i class="bi bi-check-circle-fill"></i> Job analysis</span>
+                <span><i class="bi bi-check-circle-fill"></i> URL scanning</span>
+                <span><i class="bi bi-check-circle-fill"></i> OCR analysis</span>
+                <span><i class="bi bi-check-circle-fill"></i> Explainable results</span>
+            </div>
+        </div>
+
+        <div class="landing-visual">
+            <div class="landing-dashboard-card">
+                <div class="eyebrow">LIVE SAFETY CHECK</div>
+
+                <div class="landing-score">
+                    <div class="landing-score-icon">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                    <div>
+                        <strong>Risk signals</strong>
+                        <small>AI-assisted opportunity review</small>
+                    </div>
+                </div>
+
+                <div class="landing-check-list">
+                    <div class="landing-check">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>Job description signals reviewed</span>
+                    </div>
+                    <div class="landing-check">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>Application URL checked</span>
+                    </div>
+                    <div class="landing-check">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>Document text can be extracted with OCR</span>
+                    </div>
+                    <div class="landing-check">
+                        <i class="bi bi-graph-up"></i>
+                        <span>Results saved in your history</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="landing-features">
+        <article class="landing-feature">
+            <div class="landing-feature-icon"><i class="bi bi-briefcase"></i></div>
+            <h3>Job & Internship Analysis</h3>
+            <p>Review opportunity details and see AI-generated fraud signals, score and explanation.</p>
+        </article>
+
+        <article class="landing-feature">
+            <div class="landing-feature-icon"><i class="bi bi-globe2"></i></div>
+            <h3>URL Scanner</h3>
+            <p>Check application links and inspect the risk result before opening or submitting information.</p>
+        </article>
+
+        <article class="landing-feature">
+            <div class="landing-feature-icon"><i class="bi bi-file-earmark-text"></i></div>
+            <h3>OCR Document Scanner</h3>
+            <p>Extract text from supported documents and use the result for an additional safety check.</p>
+        </article>
+    </section>
+</div>
+{% endblock %}

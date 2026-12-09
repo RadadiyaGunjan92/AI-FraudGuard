@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% comment %} 
+{% block title %}CSV Report | AI FraudGuard{% endblock %}
+
+{% block content %}
+<div class="content-wrap">
+
+    <div class="mb-3">
+        <button type="button" class="back-dashboard" data-back-url="{% url 'report_records' report.report_type %}">
+            <i class="bi bi-arrow-left"></i> Back
+        </button>
+    </div>
+
+    <div class="page-head">
+        <div>
+            <span class="eyebrow">CSV REPORT</span>
+            <h1>{{ report.file_name }}</h1>
+            <p>Report generated on {{ report.created_at|date:"d M Y, H:i" }}.</p>
+        </div>
+        <a href="{% url 'download_report' report.id %}" class="primary-action">
+            <i class="bi bi-download"></i> Download CSV
+        </a>
+    </div>
+
+    <section class="cardx mt-4">
+        <div class="table-card">
+            <div class="table-wrap">
+                <table class="table">
+                    {% if rows %}
+                    <thead>
+                        <tr>
+                            {% for cell in rows.0 %}
+                            <th>{{ cell }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in rows|slice:"1:" %}
+                        <tr>
+                            {% for cell in row %}
+                            <td>{{ cell }}</td>
+                            {% endfor %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    {% else %}
+                    <tbody>
+                        <tr><td class="text-center text-muted py-5">CSV report is empty.</td></tr>
+                    </tbody>
+                    {% endif %}
+                </table>
+            </div>
+        </div>
+    </section>
+
+</div>
+{% endblock %} {% endcomment %}
+
+
+
+
+
+
+
+{% comment %} {% extends 'base.html' %} {% endcomment %}
+
+{% block title %}CSV Report | AI FraudGuard{% endblock %}
+
+{% block content %}
+<div class="content-wrap">
+
+    <div class="mb-3">
+        <button type="button" class="back-dashboard" data-back-url="{% url 'report_records' report.report_type %}">
+            <i class="bi bi-arrow-left"></i> Back
+        </button>
+    </div>
+
+    <div class="page-head">
+        <div>
+            <span class="eyebrow">CSV REPORT</span>
+            <h1>{{ report.file_name }}</h1>
+            <p>Report generated on {{ report.created_at|date:"d M Y, H:i" }}.</p>
+        </div>
+        <a href="{% url 'download_report' report.id %}" class="primary-action" data-file-download>
+            <i class="bi bi-download"></i> Download CSV
+        </a>
+    </div>
+
+    <section class="cardx mt-4">
+        <div class="table-card">
+            <div class="table-wrap">
+                <table class="table">
+                    {% if rows %}
+                    <thead>
+                        <tr>
+                            {% for cell in rows.0 %}
+                            <th>{{ cell }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in rows|slice:"1:" %}
+                        <tr>
+                            {% for cell in row %}
+                            <td>{{ cell }}</td>
+                            {% endfor %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                    {% else %}
+                    <tbody>
+                        <tr><td class="text-center text-muted py-5">CSV report is empty.</td></tr>
+                    </tbody>
+                    {% endif %}
+                </table>
+            </div>
+        </div>
+    </section>
+
+</div>
+{% endblock %}

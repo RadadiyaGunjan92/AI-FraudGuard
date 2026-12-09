@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Control Center | AI FraudGuard{% endblock %}
+
+{% block content %}
+{% comment %} <div class="content-wrap admin-control-center"> {% endcomment %}
+<div class="container-narrow">
+    <div class="mb-3">
+        <button type="button" class="back-dashboard" data-back-url="{% url 'user_dashboard' %}">
+            <i class="bi bi-arrow-left"></i> Back
+        </button>
+    </div>
+
+    <section class="admin-hero-card">
+        <div>
+            <span class="admin-kicker"><i class="bi bi-shield-lock-fill"></i> ADMIN CONTROL CENTER</span>
+            <h1 style="color: #fff !important; background: linear-gradient(135deg, var(--primary), !important;">Platform Command Center</h1>
+            <p style="opacity: .8; color: #fff !important; background: linear-gradient(135deg, var(--primary), !important;">Complete visibility across users, AI detection, URL security, OCR scans and generated reports.</p>
+        </div>
+        <div class="admin-hero-actions">
+            <span class="admin-status"><i class="bi bi-circle-fill"></i> SYSTEM ONLINE</span>
+            <a href="/admin/" class="admin-console-btn"><i class="bi bi-sliders2"></i> Django Admin</a>
+        </div>
+    </section>
+
+    <div class="admin-command-grid mb-4">
+        <div class="admin-command-stat"><span><i class="bi bi-people-fill"></i></span><small>ALL USERS</small><strong>{{ total_users }}</strong><em>{{ active_users }} active · {{ inactive_users }} inactive</em></div>
+        <div class="admin-command-stat"><span><i class="bi bi-briefcase-fill"></i></span><small>OPPORTUNITIES</small><strong>{{ total_jobs }}</strong><em>{{ job_count }} jobs · {{ internship_count }} internships</em></div>
+        <div class="admin-command-stat"><span><i class="bi bi-cpu-fill"></i></span><small>AI PREDICTIONS</small><strong>{{ total_predictions }}</strong><em>Avg fraud score {{ average_fraud_score }}%</em></div>
+        <div class="admin-command-stat"><span><i class="bi bi-file-earmark-bar-graph-fill"></i></span><small>REPORTS</small><strong>{{ total_reports }}</strong><em>{{ pdf_reports }} PDF · {{ csv_reports }} CSV</em></div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-xl-8">
+            <section class="admin-panel h-100">
+                <div class="admin-panel-head">
+                    <div><span class="admin-section-label">PLATFORM OPERATIONS</span><h2>Module Command Deck</h2><p>Jump directly into every major management area.</p></div>
+                    <span class="admin-live-pill"><i class="bi bi-broadcast-pin"></i> LIVE</span>
+                </div>
+                <div class="admin-module-grid">
+                    <a href="{% url 'admin_users' %}" class="admin-module-card"><span><i class="bi bi-people"></i></span><div><b>User Management</b><small>Accounts, activity and access</small></div><i class="bi bi-arrow-up-right"></i></a>
+                    <a href="{% url 'admin_predictions' %}" class="admin-module-card"><span><i class="bi bi-shield-check"></i></span><div><b>AI Predictions</b><small>Review all detection results</small></div><i class="bi bi-arrow-up-right"></i></a>
+                    <a href="{% url 'admin_url_scans' %}" class="admin-module-card"><span><i class="bi bi-globe2"></i></span><div><b>URL Security</b><small>Monitor scanned domains</small></div><i class="bi bi-arrow-up-right"></i></a>
+                    <a href="{% url 'report_history' %}" class="admin-module-card"><span><i class="bi bi-file-earmark-text"></i></span><div><b>Reports Center</b><small>Generated PDF & CSV history</small></div><i class="bi bi-arrow-up-right"></i></a>
+                    <a href="{% url 'reports_dashboard' %}" class="admin-module-card"><span><i class="bi bi-graph-up-arrow"></i></span><div><b>Analytics</b><small>Fraud trends and insights</small></div><i class="bi bi-arrow-up-right"></i></a>
+                    <a href="/admin/" class="admin-module-card"><span><i class="bi bi-gear-wide-connected"></i></span><div><b>Full Admin Console</b><small>Database-level platform access</small></div><i class="bi bi-arrow-up-right"></i></a>
+                </div>
+            </section>
+        </div>
+
+        <div class="col-xl-4">
+            <section class="admin-panel h-100">
+                <div class="admin-panel-head"><div><span class="admin-section-label">ACCESS CONTROL</span><h2>Administrators</h2></div></div>
+                <div class="admin-access-row"><span><i class="bi bi-person-badge"></i> Staff accounts</span><strong>{{ staff_count }}</strong></div>
+                <div class="admin-access-row"><span><i class="bi bi-shield-fill-check"></i> Superusers</span><strong>{{ superuser_count }}</strong></div>
+                <div class="admin-access-row"><span><i class="bi bi-person-check"></i> Active users</span><strong>{{ active_users }}</strong></div>
+                <div class="admin-access-row"><span><i class="bi bi-person-x"></i> Inactive users</span><strong>{{ inactive_users }}</strong></div>
+                {% comment %} <a href="{% url 'admin_users' %}" class="view-all" style="color: #fff !important; background: linear-gradient(135deg, var(--primary), var(--primary2)) !important; display:flex; justify-content:space-between; align-items:center; margin-top:12px; padding:11px 13px; border-radius:11px; text-decoration: none !important; font-size: 11px; font-weight: 800;">Open user control <i class="bi bi-arrow-right"></i></a> {% endcomment %}
+                <a href="{% url 'admin_users' %}" class="primary-action w-100">Open user control <i class="bi bi-arrow-right"></i></a>
+            </section>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-lg-4"><section class="admin-panel h-100"><div class="admin-panel-head"><div><span class="admin-section-label">DETECTION</span><h2>Result Intelligence</h2></div></div><div class="admin-meter-row"><span>Genuine</span><b>{{ genuine_count }}</b></div><div class="admin-meter"><i style="width:{% if total_predictions %}{% widthratio genuine_count total_predictions 100 %}{% else %}0{% endif %}%"></i></div><div class="admin-meter-row"><span>Suspicious</span><b>{{ suspicious_count }}</b></div><div class="admin-meter"><i style="width:{% if total_predictions %}{% widthratio suspicious_count total_predictions 100 %}{% else %}0{% endif %}%"></i></div><div class="admin-meter-row"><span>Fake</span><b>{{ fake_count }}</b></div><div class="admin-meter"><i style="width:{% if total_predictions %}{% widthratio fake_count total_predictions 100 %}{% else %}0{% endif %}%"></i></div></section></div>
+        <div class="col-lg-4"><section class="admin-panel h-100"><div class="admin-panel-head"><div><span class="admin-section-label">SECURITY</span><h2>URL & OCR Watch</h2></div></div><div class="admin-access-row"><span><i class="bi bi-globe"></i> URL scans</span><strong>{{ total_url_scans }}</strong></div><div class="admin-access-row"><span><i class="bi bi-check-circle"></i> Safe / genuine</span><strong>{{ safe_url_count }}</strong></div><div class="admin-access-row"><span><i class="bi bi-exclamation-octagon"></i> Dangerous / fake</span><strong>{{ dangerous_url_count }}</strong></div><div class="admin-access-row"><span><i class="bi bi-file-image"></i> OCR scans</span><strong>{{ total_ocr_scans }}</strong></div></section></div>
+        <div class="col-lg-4"><section class="admin-panel h-100"><div class="admin-panel-head"><div><span class="admin-section-label">MODEL OPERATIONS</span><h2>AI Model Status</h2></div></div>{% if latest_model %}<div class="model-score"><strong>{{ latest_model.accuracy|floatformat:2 }}%</strong><span>Latest accuracy</span></div><div class="admin-access-row"><span>Precision</span><strong>{{ latest_model.precision|floatformat:2 }}%</strong></div><div class="admin-access-row"><span>Recall</span><strong>{{ latest_model.recall|floatformat:2 }}%</strong></div><div class="admin-access-row"><span>F1 score</span><strong>{{ latest_model.f1_score|floatformat:2 }}%</strong></div><small class="text-muted">{{ latest_model.model_name }} · {{ latest_model.trained_at|date:"d M Y, H:i" }}</small>{% else %}<div class="admin-empty-state"><i class="bi bi-cpu"></i><b>No model metrics yet</b><small>Train a model to populate performance metrics.</small></div>{% endif %}</section></div>
+    </div>
+
+    <section class="admin-panel mb-4">
+        <div class="admin-panel-head"><div><span class="admin-section-label">AUDIT STREAM</span><h2>Recent Platform Activity</h2><p>Latest Job, OCR and URL events across the platform.</p></div><span class="admin-live-pill"><i class="bi bi-activity"></i> LIVE DATA</span></div>
+        <div class="table-card mt-3"><div class="table-wrap"><table class="table"><thead><tr><th>Date</th><th>Type</th><th>Record</th><th>User</th><th>Result</th><th>Score</th></tr></thead><tbody>{% for item in recent_activity %}<tr><td>{{ item.date|date:"d M Y, H:i" }}</td><td>{% if item.type == "JOB" %}<span class="badge bg-primary"><i class="bi bi-briefcase"></i> JOB</span>{% elif item.type == "OCR" %}<span class="badge bg-info text-dark"><i class="bi bi-file-earmark-text"></i> OCR</span>{% else %}<span class="badge bg-secondary"><i class="bi bi-globe2"></i> URL</span>{% endif %}</td><td class="url-cell url-cell-medium"><strong>{{ item.title|truncatechars:60 }}</strong></td><td>{{ item.subtitle }}</td><td>{% if item.result == "GENUINE" or item.result == "SAFE" or item.result == "LEGITIMATE" %}<span class="badge bg-success">Genuine</span>{% elif item.result == "FAKE" or item.result == "DANGEROUS" or item.result == "FRAUD" or item.result == "FRAUDULENT" %}<span class="badge bg-danger">Fake</span>{% else %}<span class="badge bg-warning text-dark">Suspicious</span>{% endif %}</td><td>{{ item.score|floatformat:1 }}%</td></tr>{% empty %}<tr><td colspan="6" class="text-center text-muted py-5">No recent platform activity.</td></tr>{% endfor %}</tbody></table></div></div>
+    </section>
+
+    <section class="admin-panel">
+        <div class="admin-panel-head"><div><span class="admin-section-label">LATEST ACCOUNTS</span><h2>Recently Registered Users</h2></div><a href="{% url 'admin_users' %}" class="view-all" style="color: #fff !important; background: linear-gradient(135deg, var(--primary), var(--primary2)) !important;">View all <i class="bi bi-arrow-right"></i></a></div>
+        <div class="admin-user-strip">{% for user in recent_users %}<div class="admin-user-chip"><span>{{ user.username|first|upper }}</span><div><b>{{ user.username }}</b><small>{{ user.date_joined|date:"d M Y" }} · {% if user.is_active %}Active{% else %}Inactive{% endif %}</small></div></div>{% empty %}<div class="admin-empty-state"><i class="bi bi-people"></i><b>No users registered yet</b></div>{% endfor %}</div>
+    </section>
+
+</div>
+{% endblock %}

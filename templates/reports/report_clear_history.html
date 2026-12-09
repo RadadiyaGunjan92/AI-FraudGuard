@@ -1,0 +1,81 @@
+{% extends 'base.html' %} {% block title %}Clear {{ report_type }} History | AI
+FraudGuard{% endblock %} {% block content %}
+<div class="content-wrap">
+  <div class="mb-3">
+    <button type="button" class="back-dashboard" data-back-url="{% url 'report_records' report_type %}">
+      <i class="bi bi-arrow-left"></i> Back
+    </button>
+  </div>
+
+  <div class="page-head">
+    <div>
+      <span class="eyebrow">HISTORY MANAGEMENT</span>
+      <h1>Clear {{ report_type }} History</h1>
+      <p>Choose whether to remove all reports or only one report record.</p>
+    </div>
+
+    <form
+    method="post"
+    action="{% url 'clear_report_history' %}?type={{ report_type }}"
+    onsubmit="return confirm('Are you sure you want to clear ALL {{ report_type }} report records? This action cannot be undone.');"
+>
+    {% csrf_token %}
+    <input type="hidden" name="action" value="clear_all" />
+
+    <button type="submit" class="clear-history-action">
+        <i class="bi bi-trash3"></i>
+        Clear All {{ report_type }} Records
+    </button>
+</form>
+  </div>
+
+  <section class="cardx mt-4">
+    <div class="card-heading">
+      <h2>Only 1 Record Delete</h2>
+      <p>
+        Delete a single {{ report_type }} report without affecting the remaining
+        history.
+      </p>
+    </div>
+
+    {% if reports %}
+    <div class="history-list mt-3">
+      {% for report in reports %}
+      <div class="history-card history-card-inner">
+        <div class="history-icon">
+          {% if report_type == "PDF" %}
+          <i class="bi bi-file-earmark-pdf"></i>
+          {% else %}
+          <i class="bi bi-file-earmark-spreadsheet"></i>
+          {% endif %}
+        </div>
+        <div class="history-info">
+          <h3>{{ report.file_name }}</h3>
+          <p>Generated on {{ report.created_at|date:"d M Y, H:i" }}</p>
+        </div>
+        <form
+          method="post"
+          onsubmit="return confirm('Delete only this report record?');"
+        >
+          {% csrf_token %}
+          <input type="hidden" name="action" value="delete_one" />
+          <input type="hidden" name="report_id" value="{{ report.id }}" />
+          <button type="submit" class="danger-action">
+            <i class="bi bi-trash"></i> Delete
+          </button>
+        </form>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-signal mt-3">
+      <i class="bi bi-inbox"></i>
+      <div>
+        <strong>No {{ report_type }} records</strong>
+        <p>There is nothing to delete.</p>
+      </div>
+    </div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
