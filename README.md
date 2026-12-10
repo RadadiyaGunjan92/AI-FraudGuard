@@ -71,33 +71,6 @@ The application also provides prediction history, analytics, report generation, 
 
 ---
 
-## 🖥️ Project Screenshots
-
-Application screenshots are available in the `SS/` folder.
-
-### Authentication
-![Login Page](<SS/login page.png>)
-
-### User Dashboard
-![User Dashboard](<SS/user dashboard.png>)
-
-### AI Job Prediction
-![Job Prediction](<SS/job prediction.png>)
-
-### URL Security Scanner
-![URL Scanner Result](<SS/url result.png>)
-
-### OCR Scanner
-![OCR Extracted Text](<SS/ocr extracted.png>)
-
-### Admin Dashboard
-![Admin Dashboard](<SS/admin dashboard.png>)
-
-### Reports
-![Report History](<SS/report history.png>)
-
----
-
 ## 🛠️ Technology Stack
 
 | Category | Technologies |
